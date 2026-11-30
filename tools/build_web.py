@@ -43,6 +43,7 @@ import sys
 import tempfile
 import urllib.parse
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 # ── 설정 ────────────────────────────────────────────────────────────────
@@ -322,7 +323,7 @@ def head(ctx: Ctx, title: str, desc: str, path: str, crumbs: list[tuple[str, str
 <link rel="icon" href="{BASE}/assets/icon.svg?v={v}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}/assets/pharmnow.css?v={v}">
 <script>try{{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}}catch(e){{}}</script>
 {ads}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>
@@ -468,8 +469,264 @@ def chips(links: list[tuple[str, str, int]]) -> str:
         f'<li><a href="{E(u)}">{E(n)} <span>{c}</span></a></li>' for n, u, c in links) + "</ul>"
 
 
+# ── 지역 요약 문장 ─────────────────────────────────────────────────────────
+# 등록 운영시간을 센 숫자만 쓴다. '열었다'·'영업 중'처럼 단정하지 않고 '등록된'으로 쓴다.
+LATE_CUT = 22 * 60  # 밤 10시
+
+
+def _hours(p: dict) -> list:
+    return p.get("h") or [None] * 8
+
+
+def _ends_late(span) -> bool:
+    return bool(span) and span[1] > LATE_CUT
+
+
+def _is_24h(span) -> bool:
+    return bool(span) and span[1] - span[0] >= 1440
+
+
+def dong_of(addr: str) -> str | None:
+    """주소 끝 괄호의 첫 칸이 동·가·읍·면이면 동네 이름. 예) '...(역삼동, ○○빌딩)' → 역삼동"""
+    m = re.search(r"\(([^()]*)\)\s*$", (addr or "").strip())
+    if not m:
+        return None
+    tok = m.group(1).split(",")[0].strip()
+    return tok if 2 <= len(tok) <= 8 and tok[-1] in "동가읍면" else None
+
+
+def end_text(span) -> str:
+    if _is_24h(span):
+        return "24시간"
+    b = span[1]
+    return f"다음날 {fmt_min(b)}" if b > 1440 else fmt_min(b)
+
+
+def summary_items(ctx: Ctx, label: str, plist: list[dict]) -> list[str]:
+    n = len(plist)
+    if not n:
+        return []
+    sun = [p for p in plist if _hours(p)[6]]
+    hol = [p for p in plist if _hours(p)[7]]
+    late = [p for p in plist if any(_ends_late(_hours(p)[i]) for i in range(5))]
+    night = sum(1 for p in plist if p.get("g") == 1)
+    duty = sum(1 for p in plist if ctx.future_dd(p))
+    full = [p for p in plist if all(_is_24h(_hours(p)[i]) for i in range(7))]
+    out = [f"{label}에 등록된 약국 {n:,}곳 가운데 일요일 운영시간이 등록된 곳은 {len(sun):,}곳, "
+           f"공휴일 운영시간이 등록된 곳은 {len(hol):,}곳이에요."]
+    if sun:
+        part = [p for p in sun if not _is_24h(_hours(p)[6])]
+        if part:
+            top = max(part, key=lambda p: (_hours(p)[6][1], p.get("id", "")))
+            out.append(f"일요일에 가장 늦게까지 등록된 곳은 {top.get('n', '')}이에요(등록 기준 {end_text(_hours(top)[6])}까지).")
+        dongs = Counter(d for d in (dong_of(p.get("a", "")) for p in sun) if d)
+        top3 = [(d, c) for d, c in dongs.most_common(3) if c >= 2]
+        if top3:
+            out.append("일요일 운영시간이 등록된 약국이 많은 동네는 "
+                       + ", ".join(f"{d}({c}곳)" for d, c in top3) + "이에요.")
+    else:
+        out.append("일요일 운영시간이 등록된 약국이 없어요. 이웃 지역 페이지나 응급실·상비약 판매처를 함께 확인해 보세요.")
+    if late:
+        s = f"평일에 밤 10시 넘어서까지 운영시간이 등록된 곳은 {len(late):,}곳"
+        out.append(s + (f"이고, 그중 공공심야약국은 {night}곳이에요." if night else "이에요."))
+    elif night:
+        out.append(f"공공심야약국은 {night}곳이에요.")
+    if full:
+        names = ", ".join(p.get("n", "") for p in full[:3])
+        out.append(f"일주일 내내 24시간으로 등록된 약국은 {len(full)}곳이에요({names}{' 등' if len(full) > 3 else ''}).")
+    if duty:
+        out.append(f"앞으로의 휴일지킴이 당번 명단에 올라 있는 약국은 {duty}곳이에요.")
+    out.append("모두 등록된 운영시간 기준이라 실제와 다를 수 있어요. 가기 전에 전화로 확인해 주세요.")
+    return out
+
+
+def summary_html(ctx: Ctx, name: str, label: str, plist: list[dict]) -> str:
+    items = summary_items(ctx, label, plist)
+    if not items:
+        return ""
+    lis = "".join(f"<li>{E(s)}</li>" for s in items)
+    return (f'<section class="summary" aria-labelledby="sum-h"><h2 id="sum-h">{E(name)} 한눈에 보기</h2>'
+            f"<ul>{lis}</ul></section>")
+
+
+# ── 안내 글 ──────────────────────────────────────────────────────────────
+# 우리 데이터와 앱 문구(app_ko.arb)에 있는 사실만 쓴다. 약·치료 권유는 하지 않는다.
+GUIDE_BASE = BASE + "/guide/"
+
+
+class Facts:
+    """안내 글에 넣는 전국 숫자."""
+
+    def __init__(self, ctx: Ctx, pharmacies: list[dict]):
+        self.total = len(pharmacies)
+        self.night = sum(1 for p in pharmacies if p.get("g") == 1)
+        self.sun = sum(1 for p in pharmacies if _hours(p)[6])
+        self.hol = sum(1 for p in pharmacies if _hours(p)[7])
+        self.hol_blank_pct = round(100 * (self.total - self.hol) / self.total) if self.total else 0
+        self.duty = sum(1 for p in pharmacies if ctx.future_dd(p))
+        self.conflict = sum(1 for p in pharmacies if "conflict" in (p.get("f") or []))
+        self.stores = len(ctx.data.get("stores") or [])
+        self.er = len(ctx.data.get("er") or [])
+        names = ctx.data.get("holiday_names") or {}
+        self.next_major = None  # (이름, 첫날, 끝날)
+        days = ctx.major
+        if days:
+            first = last = dt.date.fromisoformat(days[0])
+            for d in days[1:]:
+                x = dt.date.fromisoformat(d)
+                if x - last != dt.timedelta(days=1):
+                    break
+                last = x
+            nm = names.get(first.isoformat(), "")
+            nm = "추석" if "추석" in nm else "설" if "설" in nm else "명절"
+            self.next_major = (nm, first, last)
+
+
+def kdate(d: dt.date) -> str:
+    return f"{d.year}년 {d.month}월 {d.day}일({DAYS[d.weekday()]})"
+
+
+def _p(*xs: str) -> str:
+    return "".join(f"<p>{E(x)}</p>" for x in xs)
+
+
+def _ul(*xs: str) -> str:
+    return "<ul>" + "".join(f"<li>{E(x)}</li>" for x in xs) + "</ul>"
+
+
+def _guide_night(f: Facts) -> str:
+    return (
+        "<h2>공공심야약국</h2>"
+        + _p("공공심야약국은 지자체가 밤늦게까지 운영하도록 지정한 약국이에요. 보통 밤 10시 넘어서까지 문을 열도록 정해지지만, "
+             "지정된 요일과 시간은 지역과 약국마다 달라요.",
+             f"지금약국 자료에는 공공심야약국이 전국 {f.night:,}곳 있어요. 지자체가 공개한 명단을 약국 정보와 맞춰 보고, "
+             "지정된 요일·시간이 따로 있으면 그 시간도 함께 적어요.")
+        + "<h2>휴일지킴이 약국</h2>"
+        + _p("휴일지킴이 약국은 대한약사회가 일요일·공휴일 당번으로 안내하는 약국이에요. 날짜마다 당번 약국이 바뀌어서, "
+             "평소 일요일에 쉬는 약국도 당번인 날에는 명단에 올라와요.",
+             f"지금약국은 당번 날짜를 약국마다 따로 적어 둬요. 지금 기준으로 앞으로의 당번 명단에 올라 있는 약국은 {f.duty:,}곳이에요.")
+        + "<h2>지정·당번이라도 전화로 확인해 주세요</h2>"
+        + _p("지정이나 당번 명단도 약국 사정으로 바뀔 수 있어요. 지정된 약국이라도 가기 전에 전화로 확인하는 게 가장 확실해요.")
+    )
+
+
+def _guide_hours(f: Facts) -> str:
+    return (
+        _p("지금약국이 보여 주는 시간은 약국이 공공기관에 등록한 요일별 운영시간이에요. 그래서 화면에 '지금 운영시간'으로 나와도 "
+           "실제로는 닫혀 있을 수 있어요. 그 이유를 정리했어요.")
+        + "<h2>등록과 실제가 어긋나는 경우</h2>"
+        + _ul("운영시간을 바꿨는데 등록 정보에 늦게 반영되는 경우",
+              "휴가나 개인 사정으로 하루 쉬는 경우",
+              f"공휴일 칸이 비어 있는 경우 — 전국 약국의 약 {f.hol_blank_pct}%는 공휴일 운영시간이 등록돼 있지 않아요. "
+              "지금약국은 이 칸을 평일 시간으로 채우지 않고 '미등록'으로 둬요.",
+              "명절 당일처럼 평소 공휴일과 다르게 쉬는 경우")
+        + "<h2>지금약국이 어긋남을 줄이는 방법</h2>"
+        + _ul("국립중앙의료원 약국 정보를 건강보험심사평가원 약국 정보와 대조해요. "
+              f"두 자료의 정보가 서로 다른 약국(지금 {f.conflict:,}곳)에는 주의 표시를 붙여요.",
+              "행정안전부 인허가 정보로 폐업한 약국을 걸러요.",
+              "자료는 하루 한 번 새로 받아요.")
+        + "<h2>가기 전에 전화로 확인해 주세요</h2>"
+        + _p("전화할 때는 '지금 운영하세요?'와 함께 '몇 시까지 하세요?'를 물어보면 헛걸음을 줄일 수 있어요. "
+             "지금약국 앱은 통화한 뒤 실제로 운영하고 있었는지 답하면 그 결과를 내 기기의 목록에 반영해요.")
+    )
+
+
+def _guide_holiday(f: Facts) -> str:
+    nxt = ""
+    if f.next_major:
+        nm, a, b = f.next_major
+        span = kdate(a) if a == b else f"{kdate(a)}부터 {kdate(b)}까지"
+        nxt = _p(f"다음 {nm} 연휴는 {span}예요.")
+    return (
+        nxt
+        + _p(f"지금약국 자료에서 공휴일 운영시간이 등록된 약국은 전국 {f.hol:,}곳, 일요일 운영시간이 등록된 약국은 {f.sun:,}곳이에요. "
+             "다만 설·추석 당일에는 공휴일 운영시간이 등록된 약국도 쉬는 곳이 많아요.")
+        + "<h2>연휴에 약국 찾는 순서</h2>"
+        + _ul("지역 페이지에서 '일요일·공휴일' 보기로 공휴일 운영시간이 등록된 약국을 추려요.",
+              "휴일지킴이 당번 날짜가 적힌 약국을 먼저 봐요. 당번 명단은 연휴가 가까워지면 올라와서 하루 한 번 반영돼요.",
+              "가기 전에 전화로 확인해요. 연휴에는 평소보다 운영시간이 짧은 경우가 많아요.",
+              "모두 닫았다면 안전상비의약품 판매처나 응급실을 확인해요.")
+        + "<h2>미리 해 두면 좋은 것</h2>"
+        + _p("연휴 전에 가까운 약국 두세 곳의 운영시간을 확인해 두면 급할 때 덜 헤매요. "
+             "지금약국 앱은 즐겨찾기 약국을 저장할 수 있고, 원하면 설·추석 연휴 전에 알림을 보내 드려요.")
+    )
+
+
+def _guide_closed(f: Facts) -> str:
+    return (
+        _p("밤늦게나 연휴에 가까운 약국이 모두 닫았을 때 확인할 곳을 모았어요.")
+        + "<h2>위급하면 119</h2>"
+        + _p("숨쉬기 힘들거나 의식이 흐린 것처럼 위급하면 바로 119에 전화하세요. "
+             "응급이 아니어도 119에서 문 연 병원·약국 안내와 의료 상담을 받을 수 있어요.")
+        + "<h2>응급실</h2>"
+        + _p(f"지금약국 앱의 '응급·상비약' 탭은 국립중앙의료원 응급의료기관 자료(전국 {f.er:,}곳)로 가까운 응급실과 직통 전화번호를 보여 줘요.")
+        + "<h2>안전상비의약품 판매처</h2>"
+        + _p("안전상비의약품은 약국이 아닌 편의점 등에서 살 수 있도록 정한 13개 품목이에요. "
+             "해열진통제 5종, 감기약 2종, 소화제 4종, 파스 2종이 있어요.",
+             "품목당 1회 1개까지 살 수 있고, 만 12세 미만 어린이에게는 판매하지 않아요. 복용 전 포장의 설명서를 꼭 읽어 주세요.",
+             f"지금약국 앱은 행정안전부 인허가 정보에 있는 판매처(전국 {f.stores:,}곳)를 가까운 순으로 보여 줘요.")
+        + "<h2>밤·주말 진료 병원</h2>"
+        + _p("지금약국 앱의 '병원' 탭에서 밤·주말·공휴일에 진료하는 병·의원을 가까운 순으로 볼 수 있어요. 가기 전에 전화로 확인해 주세요.")
+    )
+
+
+GUIDES = (
+    ("night-and-duty", "공공심야약국과 휴일지킴이 약국, 무엇이 다를까",
+     "공공심야약국과 휴일지킴이 약국의 차이, 지금약국에서 어떻게 표시하는지 정리했어요.", _guide_night),
+    ("registered-hours", "약국 운영시간이 실제와 다를 수 있는 이유",
+     "등록된 약국 운영시간이 실제와 어긋나는 경우와, 가기 전에 전화로 확인해야 하는 까닭을 정리했어요.", _guide_hours),
+    ("holiday", "설·추석·공휴일 약국 찾는 순서",
+     "명절 연휴와 공휴일에 운영시간이 등록된 약국을 찾는 순서와 미리 해 두면 좋은 것을 정리했어요.", _guide_holiday),
+    ("when-closed", "가까운 약국이 모두 닫았을 때",
+     "밤늦게나 연휴에 약국이 닫았을 때 확인할 곳 — 119, 응급실, 안전상비의약품 판매처, 밤·주말 진료 병원.", _guide_closed),
+)
+
+
+def guide_path(slug: str | None = None) -> str:
+    return GUIDE_BASE + (f"{slug}/" if slug else "")
+
+
+def guides_links_html(skip: str | None = None) -> str:
+    lis = "".join(f'<li><a href="{E(guide_path(s))}">{E(t)}</a></li>' for s, t, _, _ in GUIDES if s != skip)
+    return (f'<section class="guides" aria-labelledby="guides-h"><h2 id="guides-h">알아 두면 좋은 글</h2>'
+            f'<ul>{lis}</ul></section>')
+
+
+def render_guide(ctx: Ctx, facts: Facts, slug: str, title: str, desc: str, body) -> str:
+    path = guide_path(slug)
+    crumbs = [("지금약국", BASE + "/"), ("안내 글", guide_path()), (title, path)]
+    out = [head(ctx, f"{title} | 지금약국", desc, path, crumbs), '<main id="main" class="wrap">', crumbs_html(crumbs)]
+    out.append(f'<p class="eyebrow">안내 글</p><h1>{E(title)}</h1>')
+    out.append(notice_html(ctx))
+    out.append(emergency_html())
+    out.append(f'<article class="guide">{body(facts)}</article>')
+    out.append(f'<p class="more"><a class="btn" href="{BASE}/">지역별 약국 보기</a></p>')
+    out.append(guides_links_html(skip=slug))
+    out.append(promo_html())
+    out.append("</main>")
+    out.append(foot(ctx))
+    return "\n".join(x for x in out if x)
+
+
+def render_guide_index(ctx: Ctx) -> str:
+    path = guide_path()
+    crumbs = [("지금약국", BASE + "/"), ("안내 글", path)]
+    desc = "휴일·심야에 약국을 찾을 때 알아 두면 좋은 글 — 공공심야약국, 운영시간, 명절 약국, 약국이 닫았을 때."
+    out = [head(ctx, "안내 글 | 지금약국", desc, path, crumbs), '<main id="main" class="wrap">', crumbs_html(crumbs)]
+    out.append('<p class="eyebrow">지금약국</p><h1>안내 글</h1>')
+    out.append(notice_html(ctx))
+    out.append(emergency_html())
+    items = "".join(f'<li><a href="{E(guide_path(s))}"><b>{E(t)}</b><span>{E(d)}</span></a></li>' for s, t, d, _ in GUIDES)
+    out.append(f'<ul class="guide-list">{items}</ul>')
+    out.append(promo_html())
+    out.append("</main>")
+    out.append(foot(ctx))
+    return "\n".join(x for x in out if x)
+
+
 # ── 페이지 ───────────────────────────────────────────────────────────────
-def render_region(ctx: Ctx, sido: str, sgg: str | None, plist: list[dict], sub_links=None, night=None) -> str:
+def render_region(ctx: Ctx, sido: str, sgg: str | None, plist: list[dict], sub_links=None, night=None,
+                  stat_list=None) -> str:
     sname = SIDO_NAME[sido]
     name = sgg or sido
     full = f"{sido} {sgg}" if sgg else sname
@@ -492,6 +749,7 @@ def render_region(ctx: Ctx, sido: str, sgg: str | None, plist: list[dict], sub_l
     out.append(f'<p class="lead">{E(lead)}</p>')
     out.append(notice_html(ctx))
     out.append(emergency_html())
+    out.append(summary_html(ctx, name, full, plist or stat_list or night or []))
     out.append(ad_slot())
     if sub_links:
         out.append(f'<section aria-labelledby="sgg-h"><h2 id="sgg-h">{E(sido)} 시군구별 약국</h2>{chips(sub_links)}</section>')
@@ -500,6 +758,7 @@ def render_region(ctx: Ctx, sido: str, sgg: str | None, plist: list[dict], sub_l
         out.append(list_block(ctx, plist, heading))
     elif night:
         out.append(list_block(ctx, night, f"{sido} 공공심야약국 {len(night)}곳"))
+    out.append(guides_links_html())
     out.append(promo_html())
     out.append("</main>")
     out.append(foot(ctx))
@@ -546,6 +805,7 @@ def render_index(ctx: Ctx, tree: dict, loose: dict, total: int, n_night: int) ->
 <li>지자체가 지정한 공공심야약국과 휴일지킴이 당번 날짜는 따로 표시해요.</li>
 <li>데이터는 하루 한 번 새로 받아요. 지금 기준은 {E(ctx.date_text)}예요.</li>
 </ul></section>""")
+    out.append(guides_links_html())
     out.append(promo_html())
     out.append("</main>")
     out.append(foot(ctx))
@@ -658,15 +918,23 @@ def build(data: dict, meta: dict, out: Path, log=print) -> dict:
             links = [(k, page_path(sido, k), len(v)) for k, v in sorted(subs.items())]
             extra = sorted(loose.get(sido, []), key=sort_key)
             night = sorted([p for v in subs.values() for p in v if p.get("g") == 1], key=sort_key)
+            allp = [p for v in subs.values() for p in v] + extra
             if extra:  # 시군구를 읽지 못한 주소: 시도 페이지에 전체 표시
                 plist = sorted(night + [p for p in extra if p.get("g") != 1], key=sort_key)
-                files[f"{sido}/index.html"] = render_region(ctx, sido, None, [], links, plist)
+                files[f"{sido}/index.html"] = render_region(ctx, sido, None, [], links, plist, stat_list=allp)
             else:
-                files[f"{sido}/index.html"] = render_region(ctx, sido, None, [], links, night)
+                files[f"{sido}/index.html"] = render_region(ctx, sido, None, [], links, night, stat_list=allp)
             for sgg, plist in sorted(subs.items()):
                 files[f"{sido}/{sgg}/index.html"] = render_region(ctx, sido, sgg, sorted(plist, key=sort_key))
                 paths.append(page_path(sido, sgg))
         paths.append(page_path(sido))
+    bad = {id(p) for p in unknown}
+    facts = Facts(ctx, [p for p in pharmacies if id(p) not in bad])
+    files["guide/index.html"] = render_guide_index(ctx)
+    paths.append(guide_path())
+    for slug, title, desc, body in GUIDES:
+        files[f"guide/{slug}/index.html"] = render_guide(ctx, facts, slug, title, desc, body)
+        paths.append(guide_path(slug))
     files["data/all.json"] = all_json(ctx, tree, loose)
     files["sitemap.xml"] = sitemap(ctx, sorted(set(paths), key=lambda p: (p.count("/"), p)))
 
@@ -779,6 +1047,16 @@ p{margin:0}
 .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot)}
 .crumbs+.eyebrow{margin-top:6px}
 .lead{color:var(--sub);font-size:1.02rem;max-width:62ch}
+.summary ul,.guide ul,.guides ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.summary li,.guide li{max-width:68ch}
+.guide p{margin:0 0 12px;max-width:68ch}
+.guide h2{font-size:1.15rem;margin:28px 0 10px}
+.guides a{display:inline-flex;align-items:center;min-height:44px}
+.guide-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.guide-list a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+.guide-list b{display:block;font-size:1.05rem;margin-bottom:4px}
+.guide-list span{color:var(--sub);font-size:.95rem}
+.more{margin:24px 0 0}
 .notice{margin:18px 0 0;background:var(--warn-bg);color:var(--fg);border-radius:var(--r);padding:14px 16px}
 .notice b{color:var(--warn);font-weight:700}
 .notice .sub{color:var(--fg);opacity:.85;margin-top:2px}
