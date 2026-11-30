@@ -6,7 +6,7 @@
 const FROM = { email: "noreply@nadolabs.com", name: "나도랩스 홈페이지" };
 const ORIGINS = ["https://nadolabs.com", "https://www.nadolabs.com"];
 const TYPES = ["앱 사용 문의", "오류 신고", "제안", "제휴·사업", "기타"];
-const APPS = ["해당 없음", "지금약국", "하루퍼즐", "나도비서"];
+const APPS = ["해당 없음", "지금약국", "하루퍼즐", "나도비서", "생활 계산기 모음", "개인정보·AI 점검"];
 const EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/;
 const MIN_MS = 3000; // 페이지를 연 지 3초 안에 보낸 것은 자동 입력으로 본다
 
@@ -35,6 +35,7 @@ export default {
 
     let d;
     try { d = await req.json(); } catch { return json({ ok: false, error: "bad_json" }, 400, h); }
+    if (!d || typeof d !== "object" || Array.isArray(d)) return json({ ok: false, error: "bad_json" }, 400, h);
 
     // 자동 입력 걸러내기: 사람 눈에 안 보이는 칸이 채워졌거나 너무 빨리 보냈으면 성공처럼 답하고 버린다
     const elapsed = Date.now() - Number(d.t || 0);

@@ -1,7 +1,7 @@
 /* 나도랩스 앱 소개 페이지 공통. 앱 색은 페이지에서 --app, --app2 로 준다. */
 :root{
   --ink:#12161C; --paper:#F6F5F1; --dot:#F5521A;
-  --bg:var(--paper); --fg:var(--ink); --sub:#666D7A; --line:rgba(18,22,28,.12);
+  --bg:var(--paper); --fg:var(--ink); --sub:#5F6673; --line:rgba(18,22,28,.12);
   --card:#FFFFFF; --card2:#ECEAE4; --shadow:0 1px 2px rgba(18,22,28,.06),0 12px 32px -12px rgba(18,22,28,.18);
   --r:20px; --max:1080px;
 }

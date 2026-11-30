@@ -4,7 +4,7 @@
 .gnb-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;letter-spacing:.01em;flex:none}
 .gnb-brand svg{height:18px;width:auto}
 .gnb-brand b{font-weight:800}.gnb-brand span{font-weight:500;margin-left:-4px}
-.gnb-nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+.gnb-nav{margin-left:auto;display:flex;gap:4px;align-items:center;min-width:0}
 /* 글자색은 머리말 글자색(currentColor)을 따른다 — 머리말 배경이 진한 페이지(나도비서)에서도 읽히게 */
 .gnb-nav>a,.gnb-apps>button{font:inherit;text-decoration:none;font-size:.92rem;font-weight:500;padding:8px 12px;border-radius:999px;color:color-mix(in srgb,currentColor 68%,transparent);background:none;border:0;cursor:pointer;line-height:1.5;white-space:nowrap}
 .gnb-nav>a:hover,.gnb-nav>a.on,.gnb-apps>button:hover,.gnb-apps>button[aria-expanded="true"],.gnb-apps.cur>button{color:inherit;background:color-mix(in srgb,currentColor 11%,transparent)}
@@ -16,7 +16,7 @@
 .gnb-menu a{display:flex;gap:12px;align-items:center;padding:9px 10px;border-radius:12px;text-decoration:none;color:inherit;font-weight:700;font-size:.95rem;line-height:1.35}
 .gnb-menu a:hover,.gnb-menu a:focus-visible,.gnb-menu a[aria-current="page"]{background:var(--card2,#ECEAE4)}
 .gnb-menu img{width:38px;height:38px;border-radius:10px;flex:none}
-.gnb-menu small{display:block;font-weight:500;font-size:.78rem;color:var(--sub,#666D7A);margin-top:2px}
+.gnb-menu small{display:block;font-weight:500;font-size:.78rem;color:var(--sub,#5F6673);margin-top:2px}
 .gnb-menu .all{justify-content:center;font-weight:500;font-size:.85rem;color:var(--sub,#666D7A);border-top:1px solid var(--line,rgba(18,22,28,.12));border-radius:0 0 10px 10px;margin-top:4px;padding-top:11px}
 .gnb-theme{border:1px solid var(--line,rgba(18,22,28,.12));background:none;color:inherit;width:40px;height:40px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none}
 .gnb-theme:hover{background:color-mix(in srgb,currentColor 11%,transparent)}
@@ -26,4 +26,9 @@
   .gnb-brand span,.gnb-brand b{display:none}
   .gnb-menu{left:12px;right:12px;width:auto}
 }
-@media (max-width:359px){.gnb-nav>a,.gnb-apps>button{padding:8px 6px;font-size:.8rem}}
+@media (max-width:359px){.gnb-nav>a,.gnb-apps>button{padding:8px 6px;font-size:.8rem}.gnb-nav>a[href="/#ci"]{display:none}}
+/* 본문 건너뛰기: 키보드로 처음 Tab을 누르면 나타난다 */
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--fg,#12161C);color:var(--bg,#F6F5F1);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+/* 고정 머리말 높이만큼 비워 두어 앵커·포커스가 머리말 밑에 숨지 않게 한다 */
+html{scroll-padding-top:76px}

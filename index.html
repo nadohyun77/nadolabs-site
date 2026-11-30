@@ -10,7 +10,12 @@
 <meta property="og:url" content="https://nadolabs.com/">
 <link rel="canonical" href="https://nadolabs.com/">
 <meta property="og:image" content="https://nadolabs.com/assets/og_1200x630.png">
-<meta name="theme-color" content="#12161C">
+<meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161C" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('theme'); if(t) document.documentElement.dataset.theme=t;}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://nadolabs.com/#org","name":"NADO Labs","alternateName":"나도랩스","url":"https://nadolabs.com/","logo":"https://nadolabs.com/assets/apple-touch-icon-180.png","email":"contact@nadolabs.com","sameAs":["https://blog.naver.com/nadolabs"]},
@@ -23,11 +28,11 @@
 <link rel="stylesheet" href="/assets/gnb.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#12161C; --paper:#F6F5F1; --dot:#F5521A;
-  --bg:var(--paper); --fg:var(--ink); --sub:#666D7A; --line:rgba(18,22,28,.12);
+  --bg:var(--paper); --fg:var(--ink); --sub:#5F6673; --line:rgba(18,22,28,.12);
   --card:#FFFFFF; --card2:#ECEAE4; --shadow:0 1px 2px rgba(18,22,28,.06),0 12px 32px -12px rgba(18,22,28,.18);
   --r:20px; --max:1080px;
 }
@@ -105,6 +110,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .ci-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:40px}
 .tile{border-radius:var(--r);border:1px solid var(--line);display:grid;place-items:center;padding:28px;min-height:190px;position:relative}
 .tile small{position:absolute;left:16px;bottom:12px;font-size:.78rem;opacity:.7}
+.t-mono small{opacity:1}
 .t-paper{background:#F6F5F1;color:#12161C;grid-column:span 7}
 .t-ink{background:#12161C;color:#F6F5F1;grid-column:span 5}
 .t-icon{background:var(--card);grid-column:span 4}
@@ -127,7 +133,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 @media (max-width:520px){.cards{grid-template-columns:1fr}}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;transition:transform .25s,box-shadow .25s}
 .pc:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.pc .n{font-weight:800;color:var(--dot);font-variant-numeric:tabular-nums}
+.pc .n{font-weight:800;color:var(--fg);font-variant-numeric:tabular-nums}
 .pc h3{font-size:1.2rem;margin:10px 0 8px}
 .pc p{color:var(--sub);font-size:.95rem}
 
@@ -137,11 +143,11 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .app:hover{box-shadow:var(--shadow)}
 .art{height:200px;display:grid;place-items:center;position:relative;overflow:hidden}
 .a1{background:linear-gradient(160deg,#0E7C66,#094F41)}
-.a1 img{width:104px;height:104px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:float 5s ease-in-out infinite}
+.a1 img{width:104px;height:104px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:float 5s ease-in-out 3}
 @keyframes float{50%{transform:translateY(-8px)}}
 .a2{background:#12161C;perspective:600px}
-.a2 img{width:104px;height:104px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite}
-.cube{width:84px;height:84px;position:relative;transform-style:preserve-3d;animation:spin 14s linear infinite}
+.a2 img{width:104px;height:104px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:float 5s ease-in-out 3}
+.cube{width:84px;height:84px;position:relative;transform-style:preserve-3d;animation:spin 14s linear 2}
 .cube i{position:absolute;inset:0;border:2px solid rgba(246,245,241,.85);border-radius:10px;background:rgba(246,245,241,.04)}
 .cube i:nth-child(1){transform:translateZ(42px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(42px)}
 .cube i:nth-child(3){transform:rotateY(90deg) translateZ(42px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(42px)}
@@ -149,7 +155,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .cube b{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--dot);box-shadow:0 0 24px var(--dot)}
 @keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
 .a4{background:linear-gradient(160deg,#ECEBFF,#CFCBFF)}
-.a4 img{width:104px;height:104px;border-radius:24px;box-shadow:0 10px 30px rgba(59,47,196,.35);animation:float 5s ease-in-out infinite;animation-delay:-2.5s}
+.a4 img{width:104px;height:104px;border-radius:24px;box-shadow:0 10px 30px rgba(59,47,196,.35);animation:float 5s ease-in-out 3;animation-delay:-2.5s}
 .a3{background:var(--card2)}
 .px{display:grid;grid-template-columns:repeat(8,18px);gap:4px}
 .px i{width:18px;height:18px;border-radius:4px;background:var(--line);transition:background .25s}
@@ -157,7 +163,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
 .st{align-self:flex-start;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--sub);display:flex;align-items:center;gap:6px}
 .st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--dot)}
-.st.live::before{animation:blink 1.6s infinite}
+.st.live::before{animation:blink 1.6s 4}
 @keyframes blink{50%{opacity:.25}}
 .app h3{font-size:1.35rem}
 .app h3 small{font-size:.6em;font-weight:500;color:var(--sub);margin-left:.3em}
@@ -169,7 +175,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 
 .steps{margin-top:40px;display:grid;counter-reset:s}
 .step{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
-.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-weight:800;font-size:1.1rem;color:var(--dot);font-variant-numeric:tabular-nums;padding-top:2px}
+.step::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-weight:800;font-size:1.1rem;color:var(--fg);font-variant-numeric:tabular-nums;padding-top:2px}
 .step h3{font-size:1.15rem;margin-bottom:4px}.step p{color:var(--sub)}
 
 .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,64px);margin-top:40px;align-items:start}
@@ -190,9 +196,11 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .field{display:grid;gap:6px;min-width:0}
 .field label{font-size:.88rem;font-weight:700}
 .field label span{font-weight:500;color:var(--sub)}
-.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 14px;min-height:46px}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:1rem;color:var(--fg);background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 50%,transparent);border-radius:12px;padding:11px 14px;min-height:46px}
 .field textarea{min-height:150px;resize:vertical;line-height:1.6}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--fg)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--fg);outline-offset:1px;border-color:var(--fg)}
+.field [aria-invalid="true"]{border-color:#C2410C}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .field .meta{display:flex;justify-content:space-between;gap:12px;font-size:.8rem;color:var(--sub)}
 .field .meta span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -228,6 +236,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
 </style>
 </head>
 <body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="mark" viewBox="0 0 676 350">
     <path d="M0,18 Q0,0 18,0 L86,0 Q104,0 104,18 L104,246 L292,246 Q310,246 310,264 L310,332 Q310,350 292,350 L18,350 Q0,350 0,332 Z M366,18 Q366,0 384,0 L658,0 Q676,0 676,18 L676,86 Q676,104 658,104 L470,104 L470,246 L658,246 Q676,246 676,264 L676,332 Q676,350 658,350 L384,350 Q366,350 366,332 Z" fill="currentColor"/>
@@ -259,7 +268,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
@@ -366,7 +375,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
       <article class="app rv" data-tilt>
         <div class="art a2"><img src="assets/nadobiseo.svg" alt="나도비서 아이콘" width="104" height="104"></div>
         <div class="body">
-          <span class="st live">출시 준비 중</span>
+          <span class="st">출시 준비 중</span>
           <h3>나도비서</h3>
           <p>바탕화면 한쪽에 떠 있는 3D 캐릭터 AI 비서입니다. 말을 걸면 대답하고, AI가 일하는 동안에는 지금 무엇을 하고 있는지 표정과 말풍선으로 보여 줍니다. 달력, 메모, 집중 타이머도 곁에 둡니다. AI 도구 Claude에 연결해서 씁니다.</p>
           <ul><li>3D 캐릭터</li><li>AI 비서</li><li>달력·메모·타이머</li><li>Claude 연결</li></ul>
@@ -447,7 +456,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
           <div class="field">
             <label for="c-app">관련 앱</label>
             <select id="c-app">
-              <option>해당 없음</option><option>지금약국</option><option>하루퍼즐</option><option>나도비서</option>
+              <option>해당 없음</option><option>지금약국</option><option>하루퍼즐</option><option>나도비서</option><option>생활 계산기 모음</option><option>개인정보·AI 점검</option>
             </select>
           </div>
         </div>
@@ -480,7 +489,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
           <button class="btn btn-main" type="submit" id="c-send">보내기</button>
           <a class="mailapp" id="c-mailapp" href="mailto:contact@nadolabs.com">메일 앱으로 쓰기</a>
         </div>
-        <p class="done" id="c-done" role="status" hidden></p>
+        <p class="done" id="c-done" hidden></p>
+        <p class="sr" id="c-live" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
@@ -573,7 +583,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
     '00111100'+'01000010'+'00000100'+'00011000'+'00000000'+'00011000'
   ], si=0;
   function draw(){var s=shapes[si++%shapes.length]; cells.forEach(function(c,i){c.className=s[i]==='1'?(Math.random()<.12?'hot':'on'):'';});}
-  draw(); if(!reduce) setInterval(draw,1800);
+  draw(); if(!reduce){var pn=0, pt=setInterval(function(){draw(); if(++pn>=8) clearInterval(pt);},1800);}
   // 스크롤 등장 + 메뉴 표시
   var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in'); io.unobserve(e.target);} });},{threshold:.12});
   [].forEach.call(document.querySelectorAll('.rv'),function(el,i){el.style.transitionDelay=(i%4)*60+'ms'; io.observe(el);});
@@ -588,6 +598,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
   });
   var cf=document.getElementById('cform'), cb=document.getElementById('c-body'), cc=document.getElementById('c-count'), ce=document.getElementById('c-err');
   cb.addEventListener('input',function(){cc.textContent=cb.value.length+' / 1500'; if(cb.value.trim()) ce.textContent=''; done.hidden=true;});
+  function bad(el,msg){ce.textContent=msg; el.setAttribute('aria-invalid','true'); el.setAttribute('aria-describedby','c-err'); el.focus();}
+  [].forEach.call(document.querySelectorAll('#cform input,#cform textarea'),function(el){el.addEventListener('input',function(){if(el.getAttribute('aria-invalid')){el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby');}});});
   function $(id){return document.getElementById(id);}
   function vals(){return {type:$('c-type').value, app:$('c-app').value, email:$('c-email').value.trim(), name:$('c-name').value.trim(), subject:$('c-subj').value.trim(), body:cb.value.trim()};}
   function mailtoHref(v){
@@ -601,9 +613,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
   cf.addEventListener('submit',function(e){
     e.preventDefault();
     var v=vals();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)){ce.textContent='답장 받을 메일 주소를 확인해 주세요.'; $('c-email').focus(); return;}
-    if(!v.body){ce.textContent='내용을 적어 주세요.'; cb.focus(); return;}
-    if(!$('c-ok').checked){ce.textContent='개인정보 수집·이용에 동의해 주셔야 보낼 수 있습니다. 동의하지 않으시면 "메일 앱으로 쓰기"를 이용해 주세요.'; $('c-ok').focus(); return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)){bad($('c-email'),'답장 받을 메일 주소를 확인해 주세요.'); return;}
+    if(!v.body){bad(cb,'내용을 적어 주세요.'); return;}
+    if(!$('c-ok').checked){bad($('c-ok'),'개인정보 수집·이용에 동의해 주셔야 보낼 수 있습니다. 동의하지 않으시면 "메일 앱으로 쓰기"를 이용해 주세요.'); return;}
     ce.textContent=''; send.disabled=true; send.textContent='보내는 중…';
     v.consent=true; v.website=$('c-web').value; v.t=opened;
     fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)})
@@ -612,7 +624,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
         if(res.ok){
           done.innerHTML=''; var b=document.createElement('b'); b.textContent='보냈습니다.'; done.appendChild(b);
           done.appendChild(document.createTextNode(' '+v.email+' 로 답장드리겠습니다. 며칠이 걸릴 수 있습니다.'));
-          done.hidden=false; cf.reset(); cc.textContent='0 / 1500'; send.textContent='보내기'; send.disabled=false; opened=Date.now();
+          done.hidden=false; $('c-live').textContent='보냈습니다. '+v.email+' 로 답장드리겠습니다.'; cf.reset(); cc.textContent='0 / 1500'; send.textContent='보내기'; send.disabled=false; opened=Date.now();
         } else fail(res.err==='email'?'메일 주소를 확인해 주세요.':null);
       },function(){fail(null);});
     function fail(msg){

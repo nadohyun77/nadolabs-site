@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나도비서 — 바탕화면에 사는 AI 비서</title>
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nadolabs.com/assets/og_1200x630.png">
 <meta name="description" content="AI가 일하는 동안 지금 무엇을 하는지 표정과 말풍선으로 알려 주는 바탕화면 캐릭터 비서. Windows용 무료. Claude Code가 필요합니다.">
 <meta property="og:title" content="나도비서 — 바탕화면에 사는 AI 비서">
 <meta property="og:description" content="AI가 일하는 모습을 표정과 말풍선으로 보여 주는 바탕화면 캐릭터 비서. 무료.">
@@ -14,7 +16,7 @@
 <link rel="stylesheet" href="/assets/gnb.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 /* 시안 A(기본): 나도랩스 홈페이지와 같은 종이·잉크 바탕.  시안 B(?v=b): 바탕화면 느낌의 파란 무대. */
 :root{--ink:#12161C;--paper:#F6F5F1;--dot:#F5521A;--blue:#3F58C8;--blue2:#2A3B92;--sub:#666D7A;--line:rgba(18,22,28,.12);--card:#fff;--card2:#ECEAE4;--r:20px}
@@ -61,7 +63,7 @@ h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:800}
 .cast{padding-bottom:14px}
 .cast figure{margin:0;display:flex;flex-direction:column;align-items:center;min-width:0}
 .cast img{height:170px;width:auto}
-.cast figcaption{margin-top:6px;font-size:.7rem;line-height:1.3;color:#9097A3;text-align:center;white-space:nowrap}
+.cast figcaption{margin-top:6px;font-size:.78rem;line-height:1.3;color:var(--sub);text-align:center;white-space:nowrap}
 .uses{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
 .use{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
 .use small{display:block;font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--blue);margin-bottom:8px}
@@ -80,7 +82,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 44px;color:var(--sub);fon
 body.b .hero{background:linear-gradient(160deg,#4C6BE0,#2A3B92);color:#fff;padding-top:64px}
 body.b header{background:#2A3B92;border-color:rgba(255,255,255,.14);color:#fff}
 body.b .nav span{color:rgba(255,255,255,.7)}
-body.b .eyebrow,body.b .lead,body.b .meta,body.b .need{color:rgba(255,255,255,.78)}
+body.b .eyebrow,body.b .lead,body.b .meta,body.b .need{color:#fff}
 body.b .need b{color:#fff}
 body.b .hero h1 em{color:#FFD79A}
 body.b .btn{background:#fff;color:#1F2A4D}
@@ -97,6 +99,7 @@ body.b .eyebrow::before{background:#FFD79A}
 </style>
 </head>
 <body class="b">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="gnb">
   <div class="gnb-in">
     <a class="gnb-brand" href="/" aria-label="나도랩스 처음으로"><svg viewBox="0 0 676 350" aria-hidden="true"><path d="M0,18 Q0,0 18,0 L86,0 Q104,0 104,18 L104,246 L292,246 Q310,246 310,264 L310,332 Q310,350 292,350 L18,350 Q0,350 0,332 Z M366,18 Q366,0 384,0 L658,0 Q676,0 676,18 L676,86 Q676,104 658,104 L470,104 L470,246 L658,246 Q676,246 676,264 L676,332 Q676,350 658,350 L384,350 Q366,350 366,332 Z" fill="currentColor"/><circle cx="258" cy="52" r="52" fill="#F5521A"/></svg><b>NADO</b><span>Labs</span></a>
@@ -108,6 +111,8 @@ body.b .eyebrow::before{background:#FFD79A}
           <a href="/apps/pharmnow/"><img src="/assets/pharmnow.svg" alt="" width="38" height="38"><span>지금약국<small>휴일·심야 약국 찾기 · 출시</small></span></a>
           <a href="/apps/harupuzzle/"><img src="/assets/harupuzzle.svg" alt="" width="38" height="38"><span>하루퍼즐<small>매일 새 논리 퍼즐 · 출시</small></span></a>
           <a href="/nadobiseo/"><img src="/assets/nadobiseo.svg" alt="" width="38" height="38"><span>나도비서<small>바탕화면 AI 비서 · 출시 준비 중</small></span></a>
+          <a href="/calc/"><img src="/assets/calc.svg" alt="" width="38" height="38"><span>생활 계산기 모음<small>주휴수당·실수령액·대출 이자 · 웹</small></span></a>
+          <a href="https://check.nadolabs.com/"><img src="/assets/privacy-check.svg" alt="" width="38" height="38"><span>개인정보·AI 점검<small>유출 대응 체크·AI 자가진단 · 웹</small></span></a>
           <a class="all" href="/#apps">모든 앱 한눈에 보기</a>
         </div>
       </div>
@@ -116,6 +121,7 @@ body.b .eyebrow::before{background:#FFD79A}
   </div>
 </header>
 
+<main id="main">
 <section class="hero" style="border-top:0">
   <div class="wrap hero-grid">
     <div>
@@ -132,7 +138,7 @@ body.b .eyebrow::before{background:#FFD79A}
     <div class="stage">
       <div class="bubble"><small>작업 중 · 예시 화면</small>보고서 초안을 쓰고 있어요. 2분쯤 걸려요.</div>
       <div class="bubble b2"><small>확인 요청</small>이 파일을 고쳐도 될까요?<div class="row"><i>아니요</i><i class="p">네</i></div></div>
-      <img class="who" src="img/03_Suit_Yuzuki.png" alt="정장을 입은 나도비서 캐릭터">
+      <img class="who" src="img/03_Suit_Yuzuki.webp" alt="정장을 입은 나도비서 캐릭터" width="264" height="456">
     </div>
   </div>
 </section>
@@ -169,13 +175,13 @@ body.b .eyebrow::before{background:#FFD79A}
     <h2>캐릭터 10종, 색은 마음대로.</h2>
     <p class="sub">머리·눈·옷 색을 바꿀 수 있고, 가지고 있는 VRM 캐릭터 파일을 추가할 수도 있습니다.</p>
     <div class="cast">
-      <figure><img src="img/01_Basic_Female.png" alt=""><figcaption>VRoid 공식 샘플</figcaption></figure>
-      <figure><img src="img/04_Office_Yuzuki.png" alt=""><figcaption>Tovie</figcaption></figure>
-      <figure><img src="img/05_Suit_Shizuka.png" alt=""><figcaption>wev</figcaption></figure>
-      <figure><img src="img/06_Businessman.png" alt=""><figcaption>陽気婢</figcaption></figure>
-      <figure><img src="img/08_Lumens.png" alt=""><figcaption>yomox9</figcaption></figure>
-      <figure><img src="img/09_Cat_Calico.png" alt=""><figcaption>Elyiana</figcaption></figure>
-      <figure><img src="img/10_Victoria_Rubin.png" alt=""><figcaption>VRoid 공식 샘플</figcaption></figure>
+      <figure><img src="img/01_Basic_Female.webp" alt="" width="264" height="456" loading="lazy"><figcaption>VRoid 공식 샘플</figcaption></figure>
+      <figure><img src="img/04_Office_Yuzuki.webp" alt="" width="264" height="456" loading="lazy"><figcaption>Tovie</figcaption></figure>
+      <figure><img src="img/05_Suit_Shizuka.webp" alt="" width="264" height="456" loading="lazy"><figcaption>wev</figcaption></figure>
+      <figure><img src="img/06_Businessman.webp" alt="" width="264" height="456" loading="lazy"><figcaption>陽気婢</figcaption></figure>
+      <figure><img src="img/08_Lumens.webp" alt="" width="264" height="456" loading="lazy"><figcaption>yomox9</figcaption></figure>
+      <figure><img src="img/09_Cat_Calico.webp" alt="" width="264" height="456" loading="lazy"><figcaption>Elyiana</figcaption></figure>
+      <figure><img src="img/10_Victoria_Rubin.webp" alt="" width="264" height="456" loading="lazy"><figcaption>VRoid 공식 샘플</figcaption></figure>
     </div>
   </div>
 </section>
@@ -194,7 +200,9 @@ body.b .eyebrow::before{background:#FFD79A}
   </div>
 </section>
 
-<footer><div class="wrap">© 2026 나도랩스 · NADO Labs — 캐릭터: VRoid ·<a href="terms.html" style="color:inherit">이용 안내</a> · <a href="privacy.html" style="color:inherit">개인정보처리방침</a> · <a href="/" style="color:inherit">nadolabs.com</a> · <a href="https://blog.naver.com/nadolabs" rel="noopener" style="color:inherit">블로그</a> · 문의 contact@nadolabs.com<br>상호 <a style="color:inherit" href="https://nadolabs.com/">나도랩스 (NADO Labs)</a> · 대표 안도현 · 사업자등록번호 381-13-03245<br>Claude, Claude Code는 Anthropic, PBC의 상표입니다.</div></footer>
+</main>
+
+<footer><div class="wrap">© 2026 나도랩스 · NADO Labs — 캐릭터: VRoid · <a href="terms.html" style="color:inherit">이용 안내</a> · <a href="privacy.html" style="color:inherit">개인정보처리방침</a> · <a href="/" style="color:inherit">nadolabs.com</a> · <a href="https://blog.naver.com/nadolabs" rel="noopener" style="color:inherit">블로그</a> · 문의 <a href="mailto:contact@nadolabs.com" style="color:inherit">contact@nadolabs.com</a><br>상호 <a style="color:inherit" href="https://nadolabs.com/">나도랩스 (NADO Labs)</a> · 대표 안도현 · 사업자등록번호 381-13-03245<br>Claude, Claude Code는 Anthropic, PBC의 상표입니다.</div></footer>
 <script src="/assets/gnb.js" defer></script>
 </body>
 </html>
