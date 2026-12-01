@@ -110,7 +110,7 @@ body.b .eyebrow::before{background:#FFD79A}
         <div class="gnb-menu" id="gnb-menu" hidden>
           <a href="/apps/pharmnow/"><img src="/assets/pharmnow.svg" alt="" width="38" height="38"><span>지금약국<small>휴일·심야 약국 찾기 · 출시</small></span></a>
           <a href="/apps/harupuzzle/"><img src="/assets/harupuzzle.svg" alt="" width="38" height="38"><span>하루퍼즐<small>매일 새 논리 퍼즐 · 출시</small></span></a>
-          <a href="/nadobiseo/"><img src="/assets/nadobiseo.svg" alt="" width="38" height="38"><span>나도비서<small>바탕화면 AI 비서 · 출시 준비 중</small></span></a>
+          <a href="/nadobiseo/"><img src="/assets/nadobiseo.svg" alt="" width="38" height="38"><span>나도비서<small>바탕화면 AI 비서 · 출시</small></span></a>
           <a href="/calc/"><img src="/assets/calc.svg" alt="" width="38" height="38"><span>생활 계산기 모음<small>주휴수당·실수령액·대출 이자 · 웹</small></span></a>
           <a href="https://check.nadolabs.com/"><img src="/assets/privacy-check.svg" alt="" width="38" height="38"><span>개인정보·AI 점검<small>유출 대응 체크·AI 자가진단 · 웹</small></span></a>
           <a class="all" href="/#apps">모든 앱 한눈에 보기</a>
@@ -129,9 +129,9 @@ body.b .eyebrow::before{background:#FFD79A}
       <h1>바탕화면에 사는<br>AI 비서, <em>나도비서</em></h1>
       <p class="lead">AI가 일하는 동안 지금 무엇을 하고 있는지 표정과 말풍선으로 알려 줍니다. 말을 걸면 대답하고, 달력과 메모와 타이머를 곁에 둡니다.</p>
       <div class="cta">
-        <!-- 스토어 제품 주소가 나오면 a.btn 으로 되돌리고 글을 "Microsoft Store에서 무료로 받기"로 바꾼다. -->
-        <span class="btn soon" aria-disabled="true">Microsoft Store 출시 준비 중</span>
-        <span class="meta">버전 0.1.0 · Windows 11 · Claude 이용료 별도</span>
+        <!-- 새 판을 낼 때: 아래 주소의 꼬리표(nadobiseo-v0.1.0)와 파일 이름, 버전·용량 글, 아래쪽 검사값, version.json 을 함께 바꾼다. -->
+        <a class="btn" href="https://github.com/nadohyun77/nadolabs-site/releases/download/nadobiseo-v0.1.0/NadoBiseo-Setup-0.1.0.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Windows용 무료 내려받기</a>
+        <span class="meta">버전 0.1.0 · 258MB · Windows 11 · Claude 이용료 별도</span>
       </div>
       <p class="need">쓰려면 <b>Claude Code</b>가 설치되어 있고 본인 Claude 계정(유료 요금제 또는 API 이용료)으로 로그인되어 있어야 합니다. 나도비서는 무료이지만 Claude 이용료는 별도입니다. 나도비서는 Anthropic과 관계없는 독립 앱입니다.</p>
     </div>
@@ -191,11 +191,12 @@ body.b .eyebrow::before{background:#FFD79A}
     <h2>시작하는 방법</h2>
     <div class="steps">
       <div class="step"><div><h3>Claude Code 준비</h3><p>Claude Code를 설치하고 본인 계정으로 로그인합니다. 사용 요금은 본인 계정에 청구됩니다.</p></div></div>
-      <div class="step"><div><h3>나도비서 설치</h3><p>Microsoft Store에 출시되면 위 버튼으로 설치합니다. 나도비서 회원가입은 없습니다.</p></div></div>
+      <div class="step"><div><h3>나도비서 설치</h3><p>위 버튼으로 설치 파일을 내려받아 실행합니다. 서명이 없는 파일이라 Windows가 “PC 보호” 경고를 보일 수 있습니다. “추가 정보”를 누른 뒤 “실행”을 누르면 설치가 시작됩니다. 나도비서 회원가입은 없습니다.</p></div></div>
       <div class="step"><div><h3>말 걸기</h3><p>캐릭터를 누르고 이름을 지어 주세요. 말을 걸 때마다 내 Claude 계정의 사용량이 소모됩니다.</p></div></div>
       <div class="step"><div><h3>Claude Code 작업 표시 연결 (선택)</h3><p>터미널에서 쓰는 Claude Code의 작업 상태와 확인 요청을 캐릭터로 보려면 옵션의 “AI 연결”에서 “작업 표시 연결”을 한 번 누르면 됩니다. 말 걸기, 달력, 메모, 타이머는 연결 없이 바로 쓸 수 있습니다.</p></div></div>
     </div>
-    <p class="note">일정·메모·설정·대화 기록은 내 PC에 저장하며 나도랩스 서버로 보내지 않습니다. AI에게 보낸 내용은 내 PC의 Claude Code를 거쳐 내 Claude 계정으로 전달되고, 그 처리에는 Anthropic의 약관과 방침이 적용됩니다. 설치와 업데이트는 Microsoft Store가 맡습니다. <a href="privacy.html" style="color:inherit;font-weight:700">개인정보처리방침</a></p>
+    <p class="note">일정·메모·설정·대화 기록은 내 PC에 저장하며 나도랩스 서버로 보내지 않습니다. AI에게 보낸 내용은 내 PC의 Claude Code를 거쳐 내 Claude 계정으로 전달되고, 그 처리에는 Anthropic의 약관과 방침이 적용됩니다. 새 버전이 나오면 앱을 켤 때 알려 드리고, 설치 파일은 이 페이지에서 다시 받습니다. <a href="privacy.html" style="color:inherit;font-weight:700">개인정보처리방침</a></p>
+    <p class="note" style="margin-top:10px">설치 파일은 GitHub에 올려 두었습니다. 받은 파일이 맞는지 확인하려면 검사값(SHA-256)을 비교하세요. <span style="word-break:break-all;font-family:Consolas,monospace;font-size:.84em">f6c9b940c3c868a60d3732d19eb7f1f59dfa10b253d95c926818d6589413ace4</span></p>
     <p class="note" style="margin-top:10px">AI의 답은 틀릴 수 있습니다. 파일을 옮기거나 새로 만드는 일은 실행 전에 확인을 받지만, 중요한 파일은 따로 보관해 두세요. 보안 프로그램이 입력 확인 기능을 의심할 수 있습니다.</p>
   </div>
 </section>
