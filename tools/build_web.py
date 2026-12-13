@@ -48,8 +48,6 @@ from pathlib import Path
 
 # ── 설정 ────────────────────────────────────────────────────────────────
 PLAY_URL = "https://play.google.com/store/apps/details?id=com.nadolabs.pharmnow"  # Google Play 주소. 비어 있으면 앱 소개 블록을 내보내지 않는다.
-ADSENSE_CLIENT = ""  # 예: "ca-pub-1234567890123456". 비어 있으면 광고 코드를 전혀 내보내지 않는다.
-ADSENSE_SLOT = ""  # 본문 광고 단위 ID(data-ad-slot). ADSENSE_CLIENT 와 둘 다 있을 때만 본문 자리를 만든다.
 
 SITE = "https://nadolabs.com"
 BASE = "/pharmnow"
@@ -297,10 +295,6 @@ def head(ctx: Ctx, title: str, desc: str, path: str, crumbs: list[tuple[str, str
     url = SITE + path
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + u} for i, (n, u) in enumerate(crumbs)]}
-    ads = ""
-    if ADSENSE_CLIENT:
-        ads = (f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='
-               f'{E(ADSENSE_CLIENT)}" crossorigin="anonymous"></script>\n')
     v = ctx.asset_v
     return f"""<!doctype html>
 <html lang="ko">
@@ -326,7 +320,7 @@ def head(ctx: Ctx, title: str, desc: str, path: str, crumbs: list[tuple[str, str
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{BASE}/assets/pharmnow.css?v={v}">
 <script>try{{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}}catch(e){{}}</script>
-{ads}<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(",", ":"))}</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -353,14 +347,6 @@ def crumbs_html(crumbs: list[tuple[str, str]]) -> str:
 def notice_html(ctx: Ctx) -> str:
     return (f'<div class="notice" role="note"><p><b>{E(NOTICE)}</b></p>'
             f'<p class="sub">데이터 기준 {E(ctx.date_text)} · 등록된 운영시간은 실제와 다를 수 있어요.</p></div>')
-
-
-def ad_slot() -> str:
-    if not (ADSENSE_CLIENT and ADSENSE_SLOT):
-        return ""
-    return (f'<aside class="ad" aria-label="광고"><p class="ad-l">광고</p><ins class="adsbygoogle" style="display:block" '
-            f'data-ad-client="{E(ADSENSE_CLIENT)}" data-ad-slot="{E(ADSENSE_SLOT)}" data-ad-format="auto" '
-            f'data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></aside>')
 
 
 def emergency_html() -> str:
@@ -750,7 +736,6 @@ def render_region(ctx: Ctx, sido: str, sgg: str | None, plist: list[dict], sub_l
     out.append(notice_html(ctx))
     out.append(emergency_html())
     out.append(summary_html(ctx, name, full, plist or stat_list or night or []))
-    out.append(ad_slot())
     if sub_links:
         out.append(f'<section aria-labelledby="sgg-h"><h2 id="sgg-h">{E(sido)} 시군구별 약국</h2>{chips(sub_links)}</section>')
     if plist:
@@ -777,7 +762,6 @@ def render_index(ctx: Ctx, tree: dict, loose: dict, total: int, n_night: int) ->
                f'등록 운영시간을 공공데이터로 모았어요. 등록된 시간 기준이라 실제와 다를 수 있으니, 가기 전에 꼭 전화해 보세요.</p>')
     out.append(notice_html(ctx))
     out.append(emergency_html())
-    out.append(ad_slot())
     out.append(f"""<section class="near-box" aria-labelledby="near-h">
   <h2 id="near-h">내 위치에서 가까운 순</h2>
   <p>지금 운영시간으로 등록된 약국을 10km 안에서 가까운 순으로 보여 드려요.</p>
@@ -1064,7 +1048,6 @@ p{margin:0}
 .emg a{display:inline-flex;align-items:center;justify-content:center;min-width:56px;min-height:44px;padding:0 12px;margin:0 2px;border-radius:999px;
 background:var(--emg-bg);color:var(--emg);font-weight:800;text-decoration:none}
 .emg span{display:inline}
-.ad{margin:20px 0 0}.ad-l{font-size:.75rem;color:var(--sub)}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .chips a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-decoration:none;font-weight:500}
 .chips a span{color:var(--sub);font-size:.85rem;font-variant-numeric:tabular-nums}
