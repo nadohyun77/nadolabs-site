@@ -22,6 +22,9 @@
   시군구 주소의 둘째 낱말 그대로(종로구, 수원시, 홍성군). '수원시 장안구'처럼 구가 있는 시는 시 하나로 묶는다.
   세종은 시군구 페이지가 없다(시도 페이지에 약국 전체).
   URL 은 퍼센트 인코딩한 한글 경로: /pharmnow/%EC%84%9C%EC%9A%B8/%EC%A2%85%EB%A1%9C%EA%B5%AC/
+  인천은 2026-07-01 행정체제 개편에 맞춰 옛 구 이름 주소를 새 구 페이지로 넣는다(incheon_regroup):
+  남구→미추홀구, 동구→제물포구, 중구→제물포구·영종구, 서구→서해구·검단구(동 이름, 없으면 가장 가까운 약국 기준).
+  옛 주소(/인천/중구/ 등)에는 새 페이지로 안내하는 색인 제외 페이지를 둔다(사이트맵에는 넣지 않음).
   '전남광주통합특별시'로 적힌 주소는 시군구가 광주 5개 구이면 광주, 아니면 전남 페이지로 넣는다
   (데이터 대부분이 아직 옛 이름이라 검색어와 페이지를 맞춘다. 바꾸려면 SIDO 표와 _merge_sido 만 고친다).
 
@@ -243,7 +246,61 @@ def group(pharmacies: list[dict]) -> tuple[dict, dict, list]:
         else:
             loose.setdefault(sido, []).append(p)
             tree.setdefault(sido, {})
+    incheon_regroup(tree)
     return tree, loose, unknown
+
+
+# 인천 행정체제 개편(2026-07-01): 중구 내륙+동구 → 제물포구, 중구 영종도·용유·무의 → 영종구,
+# 서구는 경인아라뱃길 기준 남쪽 서해구·북쪽 검단구. 남구는 2018년에 미추홀구로 바뀜.
+# 데이터에 옛 이름과 새 이름 주소가 섞여 와서 같은 지역 페이지가 둘씩 생기던 것을 합친다.
+INCHEON_RENAMED = {"남구": "미추홀구", "동구": "제물포구"}
+INCHEON_SPLIT = {  # 옛 구: (동 목록에 있으면, 없으면, 동 목록)
+    "중구": ("영종구", "제물포구", {"운서동", "중산동", "운남동", "운북동", "을왕동", "남북동", "덕교동", "무의동"}),
+    "서구": ("검단구", "서해구", {"당하동", "원당동", "마전동", "왕길동", "불로동", "백석동", "오류동", "대곡동", "금곡동"}),
+}
+INCHEON_OLD = {"남구": ("미추홀구",), "동구": ("제물포구",), "중구": ("제물포구", "영종구"), "서구": ("서해구", "검단구")}
+
+
+def _nearest_gu(p: dict, cands: list[tuple[dict, str]], default: str) -> str:
+    if not (p.get("la") and p.get("lo")) or not cands:
+        return default
+    k = 0.79  # 위도 37.5도에서 경도 1도 ≈ 위도 0.79도
+    return min(cands, key=lambda c: (c[0]["la"] - p["la"]) ** 2 + ((c[0]["lo"] - p["lo"]) * k) ** 2)[1]
+
+
+def incheon_regroup(tree: dict) -> None:
+    subs = tree.get("인천")
+    if not subs:
+        return
+    for old, new in INCHEON_RENAMED.items():
+        if old in subs:
+            subs.setdefault(new, []).extend(subs.pop(old))
+    pending: list[tuple[dict, str, str, str]] = []
+    for old, (a, b, dongs) in INCHEON_SPLIT.items():
+        for p in subs.pop(old, []):
+            d = dong_of(p.get("a", ""))
+            if d in dongs:
+                subs.setdefault(a, []).append(p)
+            elif d:
+                subs.setdefault(b, []).append(p)
+            else:
+                pending.append((p, a, b, old))
+    for p, a, b, _ in pending:  # 동 이름이 없는 주소: 가장 가까운 약국의 구
+        cands = [(q, g) for g in (a, b) for q in subs.get(g, []) if q.get("la") and q.get("lo")]
+        subs.setdefault(_nearest_gu(p, cands, b), []).append(p)
+
+
+def render_old_incheon(ctx: Ctx, old: str, targets: tuple[str, ...]) -> str:
+    """없어진 구 이름 주소: 새 구 페이지로 안내(색인 제외). 하나면 바로 넘긴다."""
+    first = SITE + page_path("인천", targets[0])
+    refresh = f'<meta http-equiv="refresh" content="0; url={E(first)}">\n' if len(targets) == 1 else ""
+    links = " · ".join(f'<a href="{E(page_path("인천", t))}">{E(t)}</a>' for t in targets)
+    return (f'<!doctype html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n'
+            f'<meta name="viewport" content="width=device-width,initial-scale=1">\n<meta name="robots" content="noindex">\n'
+            f'<link rel="canonical" href="{E(first)}">\n{refresh}<title>인천 {E(old)} 약국 | 지금약국</title>\n</head>\n<body>\n'
+            f'<p>인천 {E(old)} 지역은 {"2018년에 이름이 바뀌었어요" if old == "남구" else "2026년 7월 행정체제 개편으로 바뀌었어요"}. '
+            f'새 지역 페이지에서 약국을 확인하세요: {links}</p>\n'
+            f'<p><a href="{BASE}/{E(urllib.parse.quote("인천"))}/">인천 약국 전체 보기</a></p>\n</body>\n</html>\n')
 
 
 def sort_key(p: dict):
@@ -963,6 +1020,10 @@ def build(data: dict, meta: dict, out: Path, log=print, prev_lastmod: dict | Non
                 files[f"{sido}/{sgg}/index.html"] = render_region(ctx, sido, sgg, sorted(plist, key=sort_key))
                 paths.append(page_path(sido, sgg))
         paths.append(page_path(sido))
+    if "인천" in tree:
+        for old, targets in INCHEON_OLD.items():
+            if old not in tree["인천"]:
+                files[f"인천/{old}/index.html"] = render_old_incheon(ctx, old, targets)
     bad = {id(p) for p in unknown}
     facts = Facts(ctx, [p for p in pharmacies if id(p) not in bad])
     files["guide/index.html"] = render_guide_index(ctx)
