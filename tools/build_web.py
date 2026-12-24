@@ -512,11 +512,24 @@ def summary_items(ctx: Ctx, label: str, plist: list[dict]) -> list[str]:
                        + ", ".join(f"{d}({c}곳)" for d, c in top3) + "이에요.")
     else:
         out.append("일요일 운영시간이 등록된 약국이 없어요. 이웃 지역 페이지나 응급실·상비약 판매처를 함께 확인해 보세요.")
+    sat = [p for p in plist if _hours(p)[5]]
+    if sat:
+        out.append(f"토요일 운영시간이 등록된 곳은 {len(sat):,}곳이에요.")
     if late:
         s = f"평일에 밤 10시 넘어서까지 운영시간이 등록된 곳은 {len(late):,}곳"
         out.append(s + (f"이고, 그중 공공심야약국은 {night}곳이에요." if night else "이에요."))
+        part = [p for p in late if not any(_is_24h(_hours(p)[i]) for i in range(5))]
+        if part:
+            top = max(part, key=lambda p: (max(_hours(p)[i][1] for i in range(5) if _hours(p)[i]), p.get("id", "")))
+            end = max((_hours(top)[i] for i in range(5) if _hours(top)[i]), key=lambda sp: sp[1])
+            out.append(f"평일에 가장 늦게까지 등록된 곳은 {top.get('n', '')}이에요(등록 기준 {end_text(end)}까지).")
     elif night:
         out.append(f"공공심야약국은 {night}곳이에요.")
+    nights = sorted((p for p in plist if p.get("g") == 1), key=lambda p: (p.get("n", ""), p.get("id", "")))
+    if nights:
+        shown = nights[:5]
+        out.append("공공심야약국: " + ", ".join(p.get("n", "") + (f"({dong_of(p.get('a', ''))})" if dong_of(p.get("a", "")) else "")
+                                          for p in shown) + (f" 외 {len(nights) - 5}곳" if len(nights) > 5 else "") + "이에요.")
     if full:
         names = ", ".join(p.get("n", "") for p in full[:3])
         out.append(f"일주일 내내 24시간으로 등록된 약국은 {len(full)}곳이에요({names}{' 등' if len(full) > 3 else ''}).")
@@ -731,11 +744,17 @@ def render_region(ctx: Ctx, sido: str, sgg: str | None, plist: list[dict], sub_l
     lead = f"{full}에 등록된 약국 {n_all:,}곳"
     if n_night:
         lead += f"(공공심야약국 {n_night}곳)"
-    lead += "의 요일별·공휴일 운영시간을 모았어요. 지금 운영시간으로 등록된 약국을 먼저 보여 드려요."
+    lead += "의 요일별·공휴일 운영시간을 모았어요."
+    stats_src = plist or stat_list or night or []
+    if stats_src:
+        n_sun = sum(1 for p in stats_src if _hours(p)[6])
+        n_hol = sum(1 for p in stats_src if _hours(p)[7])
+        lead += f" 일요일 운영시간이 등록된 곳은 {n_sun:,}곳, 공휴일은 {n_hol:,}곳이에요."
+    lead += " 지금 운영시간으로 등록된 약국을 먼저 보여 드려요."
     out.append(f'<p class="lead">{E(lead)}</p>')
+    out.append(summary_html(ctx, name, full, stats_src))
     out.append(notice_html(ctx))
     out.append(emergency_html())
-    out.append(summary_html(ctx, name, full, plist or stat_list or night or []))
     if sub_links:
         out.append(f'<section aria-labelledby="sgg-h"><h2 id="sgg-h">{E(sido)} 시군구별 약국</h2>{chips(sub_links)}</section>')
     if plist:
@@ -868,9 +887,41 @@ def decode_all(s: str) -> list[dict]:
     return out
 
 
-def sitemap(ctx: Ctx, paths: list[str]) -> str:
-    lm = ctx.when.isoformat()
-    urls = "".join(f"<url><loc>{E(SITE + p)}</loc><lastmod>{lm}</lastmod></url>\n" for p in paths)
+LASTMOD_FILE = "lastmod.json"  # {경로: [내용 해시, 마지막 수정 시각]}. 배포본에 함께 올려 다음 빌드가 이어 쓴다.
+
+
+def content_hash(ctx: Ctx, page: str) -> str:
+    """매일 바뀌는 '데이터 기준' 날짜·자산 버전을 빼고 본 페이지 내용 해시."""
+    for v in (ctx.date_text, ctx.date_key, ctx.asset_v):
+        if v:
+            page = page.replace(v, "§")
+    return hashlib.sha256(page.encode("utf-8")).hexdigest()[:16]
+
+
+def next_lastmod(ctx: Ctx, hashes: dict[str, str], prev: dict | None) -> dict[str, list[str]]:
+    """내용이 그대로인 페이지는 지난 수정 시각을 유지하고, 바뀐(또는 새) 페이지만 이번 데이터 시각으로."""
+    now = ctx.when.isoformat()
+    out = {}
+    for path, h in hashes.items():
+        old = (prev or {}).get(path)
+        keep = isinstance(old, list) and len(old) == 2 and old[0] == h and isinstance(old[1], str) and old[1] <= now
+        out[path] = [h, old[1]] if keep else [h, now]
+    return out
+
+
+def fetch_prev_lastmod(url: str = SITE + BASE + "/" + LASTMOD_FILE) -> dict | None:
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "nadolabs-site-build"}), timeout=20) as r:
+            d = json.loads(r.read().decode("utf-8"))
+        return d if isinstance(d, dict) else None
+    except (OSError, ValueError):
+        return None  # 첫 배포·네트워크 문제: 모두 이번 시각으로
+
+
+def sitemap(ctx: Ctx, paths: list[str], lastmod: dict | None = None) -> str:
+    now = ctx.when.isoformat()
+    urls = "".join(f"<url><loc>{E(SITE + p)}</loc><lastmod>{(lastmod or {}).get(p, [None, now])[1]}</lastmod></url>\n"
+                   for p in paths)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             + urls + "</urlset>\n")
 
@@ -879,7 +930,7 @@ def sitemap(ctx: Ctx, paths: list[str]) -> str:
 MANIFEST = ".generated.json"
 
 
-def build(data: dict, meta: dict, out: Path, log=print) -> dict:
+def build(data: dict, meta: dict, out: Path, log=print, prev_lastmod: dict | None = None) -> dict:
     out = Path(out)
     ctx = Ctx(data, meta)
     ctx.asset_v = hashlib.sha256((CSS + JS + ICON_SVG).encode()).hexdigest()[:10]
@@ -920,7 +971,14 @@ def build(data: dict, meta: dict, out: Path, log=print) -> dict:
         files[f"guide/{slug}/index.html"] = render_guide(ctx, facts, slug, title, desc, body)
         paths.append(guide_path(slug))
     files["data/all.json"] = all_json(ctx, tree, loose)
-    files["sitemap.xml"] = sitemap(ctx, sorted(set(paths), key=lambda p: (p.count("/"), p)))
+    def page_file(path: str) -> str:
+        rel = urllib.parse.unquote(path[len(BASE) + 1:])
+        return rel + "index.html"
+
+    hashes = {p: content_hash(ctx, files[page_file(p)]) for p in set(paths)}
+    lastmod = next_lastmod(ctx, hashes, prev_lastmod)
+    files[LASTMOD_FILE] = json.dumps(lastmod, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    files["sitemap.xml"] = sitemap(ctx, sorted(set(paths), key=lambda p: (p.count("/"), p)), lastmod)
 
     old = []
     mf = out / MANIFEST
@@ -975,15 +1033,17 @@ def main(argv=None) -> int:
     ap.add_argument("--fetch", action="store_true", help="공개 데이터 두 파일을 직접 받는다")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
+    prev = None
     if a.fetch:
         a.data, a.meta = fetch(Path(tempfile.mkdtemp(prefix="pharmnow-web-")))
+        prev = fetch_prev_lastmod()  # 배포본의 지난 수정 시각
     if not a.data:
         ap.error("--data 또는 --fetch 가 필요합니다")
     data, meta = load(a.data, a.meta)
     if not data.get("pharmacies"):
         print("약국 데이터가 비어 있어 중단합니다", file=sys.stderr)
         return 1
-    build(data, meta, a.out)
+    build(data, meta, a.out, prev_lastmod=prev)
     return 0
 
 
