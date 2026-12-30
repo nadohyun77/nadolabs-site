@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<script>try{var t=localStorage.getItem('theme'); if(t) document.documentElement.dataset.theme=t;}catch(e){}</script>
+<script>try{var t=localStorage.getItem('theme'); document.documentElement.dataset.theme=t==='dark'?'dark':'light';}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://nadolabs.com/#org","name":"NADO Labs","alternateName":"나도랩스","url":"https://nadolabs.com/","logo":"https://nadolabs.com/assets/apple-touch-icon-180.png","email":"contact@nadolabs.com","sameAs":["https://blog.naver.com/nadolabs"]},
@@ -234,6 +234,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/assets/home.css">
+<script src="/assets/home.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -248,9 +250,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
   <div class="gnb-in">
     <a class="gnb-brand" href="/" aria-label="나도랩스 처음으로"><svg viewBox="0 0 676 350" aria-hidden="true"><path d="M0,18 Q0,0 18,0 L86,0 Q104,0 104,18 L104,246 L292,246 Q310,246 310,264 L310,332 Q310,350 292,350 L18,350 Q0,350 0,332 Z M366,18 Q366,0 384,0 L658,0 Q676,0 676,18 L676,86 Q676,104 658,104 L470,104 L470,246 L658,246 Q676,246 676,264 L676,332 Q676,350 658,350 L384,350 Q366,350 366,332 Z" fill="currentColor"/><circle cx="258" cy="52" r="52" fill="#F5521A"/></svg><b>NADO</b><span>Labs</span></a>
     <nav class="gnb-nav" aria-label="주요 메뉴">
-      <a href="/#about">소개</a><a href="/#ci">CI</a>
+
       <div class="gnb-apps">
-        <button type="button" aria-expanded="false" aria-controls="gnb-menu">앱<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" aria-expanded="false" aria-controls="gnb-menu">제품<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <div class="gnb-menu" id="gnb-menu" hidden>
           <a href="/apps/pharmnow/"><img src="/assets/pharmnow.svg" alt="" width="38" height="38"><span>지금약국<small>휴일·심야 약국 찾기 · 출시</small></span></a>
           <a href="/apps/harupuzzle/"><img src="/assets/harupuzzle.svg" alt="" width="38" height="38"><span>하루퍼즐<small>매일 새 논리 퍼즐 · 출시</small></span></a>
@@ -258,10 +260,11 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
           <a href="/calc/"><img src="/assets/calc.svg" alt="" width="38" height="38"><span>생활 계산기 모음<small>주휴수당·실수령액·대출 이자 · 웹</small></span></a>
           <a href="https://check.nadolabs.com/"><img src="/assets/privacy-check.svg" alt="" width="38" height="38"><span>개인정보·AI 점검<small>유출 대응 체크·AI 자가진단 · 웹</small></span></a>
           <a href="https://geumsae.co.kr/"><img src="/assets/geumsae.svg" alt="" width="38" height="38"><span>금새<small>업체용 견적 계산기 · 사전 신청</small></span></a>
+          <a href="/exam/"><img src="/assets/favicon.svg" alt="" width="38" height="38"><span>시험지 양식<small>한글 양식 5종과 시험지 도구</small></span></a>
           <a class="all" href="/#apps">모든 앱 한눈에 보기</a>
         </div>
       </div>
-      <a href="/#how">방식</a><a href="/#contact">문의</a>
+      <a href="/showcase/">체험관</a><a href="/#about">소개</a><a href="/#contact">제작 문의</a>
     </nav>
     <button class="tbtn" id="theme" aria-label="밝은 화면과 어두운 화면 바꾸기" title="화면 테마">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -275,18 +278,145 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
     <div>
       <p class="eyebrow">NADO Labs · 나도랩스</p>
       <h1><em>나도</em> 쓰려고<br>만든 앱.</h1>
-      <p class="lead">나도랩스는 로그인 없이, 한 가지 일을 제대로 하는 앱을 만드는 1인 소프트웨어 스튜디오입니다. 만든 사람이 첫 번째 사용자입니다.</p>
-      <div class="chips" aria-label="나도랩스의 원칙">
-        <span class="chip">로그인 없음</span><span class="chip">한 가지를 제대로</span><span class="chip">단정하지 않기</span><span class="chip">가볍게</span>
+      <p class="lead">생활에 필요한 앱을 만들고, 예약부터 정산까지 팀마다 다른 업무를 웹으로 구현해요.</p>
+      <div class="hero-actions">
+        <a class="btn btn-main" href="/showcase/">업무 시스템 체험하기 →</a>
+        <a class="btn browse" href="#apps">제품 둘러보기</a>
       </div>
     </div>
-    <div class="stage" id="stage" role="button" tabindex="0" aria-label="나도랩스 심볼. 누르면 나도! 가 튀어나옵니다">
-      <span class="count" id="count" aria-live="polite"></span>
-      <svg viewBox="0 0 676 350" aria-hidden="true">
-        <path class="glyph" d="M0,18 Q0,0 18,0 L86,0 Q104,0 104,18 L104,246 L292,246 Q310,246 310,264 L310,332 Q310,350 292,350 L18,350 Q0,350 0,332 Z M366,18 Q366,0 384,0 L658,0 Q676,0 676,18 L676,86 Q676,104 658,104 L470,104 L470,246 L658,246 Q676,246 676,264 L676,332 Q676,350 658,350 L384,350 Q366,350 366,332 Z"/>
-        <circle id="dot" cx="258" cy="52" r="52"/>
-      </svg>
-      <span class="hint">눌러 보세요</span>
+    <div class="spotlight">
+      <a href="/showcase/proof/" id="featured">
+        <img width="1280" height="800" src="/showcase/proof.jpg" alt="핀리뷰 화면">
+        <span aria-live="polite">핀리뷰 · 시안에 수정 요청 남기기 ↗</span>
+      </a>
+      <div class="switcher" role="group" aria-label="업무 화면 미리보기">
+        <button type="button" aria-pressed="true" data-slug="proof">핀리뷰</button>
+        <button type="button" aria-pressed="false" data-slug="rent">렌트노트</button>
+        <button type="button" aria-pressed="false" data-slug="care">웹지킴이</button>
+        <button type="button" aria-pressed="false" data-slug="brief">기획서랍</button>
+        <button type="button" aria-pressed="false" data-slug="handoff">인수데스크</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="wrap">
+    <p class="eyebrow rv">앱</p>
+    <h2 class="rv">나도랩스 제품</h2>
+
+    <div class="apps">
+      <article class="app rv" data-tilt>
+        <div class="art a1"><img src="assets/pharmnow.svg" alt="지금약국 아이콘" width="104" height="104"></div>
+        <div class="body">
+          <span class="st live">출시 · Android</span>
+          <h3>지금약국</h3>
+          <p>휴일과 심야에 가까운 약국과 병원, 응급실을 찾아보세요.</p>
+          <ul><li>휴일·심야 약국</li><li>밤·주말 진료 병원</li><li>응급실·상비약 판매처</li><li>로그인 없음</li></ul>
+          <a class="web" href="/apps/pharmnow/">지금약국 자세히 보기 <span aria-hidden="true">→</span></a>
+          <p class="by">by <b>NADO</b> Labs</p>
+        </div>
+      </article>
+      <article class="app rv" data-tilt>
+        <div class="art a4"><img src="assets/harupuzzle.svg" alt="하루퍼즐 아이콘" width="104" height="104"></div>
+        <div class="body">
+          <span class="st live">출시 · Android</span>
+          <h3>하루퍼즐</h3>
+          <p>매일 새로운 스도쿠와 노노그램을 웹과 앱에서 풀어보세요.</p>
+          <ul><li>스도쿠</li><li>노노그램</li><li>흑백·별 퍼즐</li><li>로그인 없음</li><li>9개 언어</li></ul>
+          <a class="web" href="/apps/harupuzzle/">하루퍼즐 자세히 보기 <span aria-hidden="true">→</span></a>
+          <p class="by">by <b>NADO</b> Labs</p>
+        </div>
+      </article>
+      <article class="app rv" data-tilt>
+        <div class="art a2"><img src="assets/nadobiseo.svg" alt="나도비서 아이콘" width="104" height="104"></div>
+        <div class="body">
+          <span class="st live">출시 · Windows</span>
+          <h3>나도비서</h3>
+          <p>윈도우 바탕화면에서 AI 대화와 메모, 일정 관리를 함께 해요.</p>
+          <ul><li>3D 캐릭터</li><li>AI 비서</li><li>달력·메모·타이머</li><li>Claude 연결</li></ul>
+          <a class="web" href="https://github.com/nadohyun77/nadolabs-site/releases/download/nadobiseo-v0.1.0/NadoBiseo-Setup-0.1.0.exe">PC 버전 내려받기 (Windows, 258MB) <span aria-hidden="true">↓</span></a>
+          <a class="web" href="/nadobiseo/">나도비서 자세히 보기 <span aria-hidden="true">→</span></a>
+          <p class="by">by <b>NADO</b> Labs</p>
+        </div>
+      </article>
+      <article class="app rv" data-tilt>
+        <div class="art a2"><img src="assets/calc.svg" alt="생활 계산기 모음 아이콘" width="104" height="104"></div>
+        <div class="body">
+          <span class="st live">출시 · 웹</span>
+          <h3>생활 계산기 모음</h3>
+          <p>주휴수당과 월 실수령액부터 대출 이자까지 여섯 가지를 계산해요.</p>
+          <ul><li>고용보험·주휴수당</li><li>실업급여·퇴직금</li><li>연봉 실수령액</li><li>대출 이자</li><li>로그인 없음</li></ul>
+          <a class="web" href="/calc/">계산기 모음 바로 가기 <span aria-hidden="true">→</span></a>
+          <p class="by">by <b>NADO</b> Labs</p>
+        </div>
+      </article>
+      <article class="app rv" data-tilt>
+        <div class="art a2"><img src="assets/privacy-check.svg" alt="개인정보·AI 점검 아이콘" width="104" height="104"></div>
+        <div class="body">
+          <span class="st live">출시 · 웹</span>
+          <h3>개인정보·AI 점검</h3>
+          <p>유출 사고 대응을 시작하거나 회사의 AI 개인정보 처리 현황을 점검해요.</p>
+          <ul><li>유출 대응 체크</li><li>AI 자가진단</li><li>기록 양식</li><li>로그인 없음</li><li>설치형 웹 앱</li></ul>
+          <a class="web" href="https://check.nadolabs.com/">점검 도구 바로 가기 <span aria-hidden="true">→</span></a>
+          <a class="web" href="https://guide.nadolabs.com/">안내 글 보기 <span aria-hidden="true">→</span></a>
+          <p class="by">by <b>NADO</b> Labs</p>
+        </div>
+      </article>
+      <article class="app rv" data-tilt>
+        <div class="art a1"><img src="assets/geumsae.svg" alt="금새 아이콘" width="104" height="104"></div>
+        <div class="body">
+          <span class="st">사전 신청 · 웹</span>
+          <h3>금새</h3>
+          <p>고객이 사양을 고르면 견적을 계산하고 업체에 요청을 남겨요.</p>
+          <ul><li>이동식·모듈러주택</li><li>창호·중문</li><li>데크·조경</li><li>견적서 자동 작성</li><li>사전 신청 시 세팅 대행</li></ul>
+          <a class="web" href="https://geumsae.co.kr/">금새 소개 보기 <span aria-hidden="true">→</span></a>
+          <a class="web" href="https://geumsae.co.kr/demo/">금새 견적 체험 <span aria-hidden="true">→</span></a>
+          <p class="by">by <b>NADO</b> Labs</p>
+        </div>
+      </article>
+
+    </div>
+    <details class="planned"><summary>준비 중인 프로젝트</summary>
+      <article class="app" data-tilt>
+        <div class="art a3" aria-hidden="true"><div class="px" id="px"></div></div>
+        <div class="body">
+          <span class="st">준비 중</span>
+          <h3>게임 <small>제목 미정</small></h3>
+          <p>AI 도구 Claude와 함께 게임을 만들 예정입니다. 무엇을 만들지는 아직 정하지 않았습니다. 정해지면 이 자리에 적겠습니다.</p>
+          <ul><li>게임</li><li>AI와 함께 개발</li><li>기획 전</li></ul>
+          <p class="by">by <b>NADO</b> Labs</p>
+        </div>
+      </article>
+    </details>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="wrap">
+    <p class="eyebrow">포트폴리오</p>
+    <h2>직접 써보는 업무 시스템</h2>
+    <p class="lead">나도랩스가 자체 제작한 체험판이에요. 로그인 없이 가상 데이터로 진행해 보세요.</p>
+    <div class="work-grid">
+      <a href="/showcase/proof/" data-demo="proof"><img loading="lazy" width="1280" height="800" src="/showcase/proof.jpg" alt=""><strong>핀리뷰</strong><span>시안에 수정 요청 남기기</span></a>
+      <a href="/showcase/rent/" data-demo="rent"><img loading="lazy" width="1280" height="800" src="/showcase/rent.jpg" alt=""><strong>렌트노트</strong><span>장비 예약과 보증금 정산</span></a>
+      <a href="/showcase/care/" data-demo="care"><img loading="lazy" width="1280" height="800" src="/showcase/care.jpg" alt=""><strong>웹지킴이</strong><span>장애 확인과 유지보수</span></a>
+      <a href="/showcase/brief/" data-demo="brief"><img loading="lazy" width="1280" height="800" src="/showcase/brief.jpg" alt=""><strong>기획서랍</strong><span>요구사항으로 명세 작성</span></a>
+      <a href="/showcase/handoff/" data-demo="handoff"><img loading="lazy" width="1280" height="800" src="/showcase/handoff.jpg" alt=""><strong>인수데스크</strong><span>사이트 권한 인계와 계약</span></a>
+    </div>
+    <a class="web" href="/showcase/">체험관 전체 보기 →</a>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow rv">만드는 방식</p>
+    <h2 class="rv">작게 만들고, 많이 확인합니다.</h2>
+    <div class="steps">
+      <div class="step rv"><div><h3>필요에서 시작</h3><p>직접 겪은 불편에서 주제를 고릅니다. 이미 잘하는 앱이 있으면 만들지 않습니다.</p></div></div>
+      <div class="step rv"><div><h3>AI와 함께 개발</h3><p>기획, 코드, 디자인 검수까지 AI 도구와 함께 진행합니다. 혼자서도 여러 앱을 꾸준히 돌볼 수 있는 이유입니다.</p></div></div>
+      <div class="step rv"><div><h3>사람처럼 써 보기</h3><p>큰 글씨를 쓰는 어르신, 급한 보호자, 외국인처럼 서로 다른 사용자를 가정해 반복해서 써 보고 고칩니다.</p></div></div>
+      <div class="step rv"><div><h3>출시 뒤에도 정직하게</h3><p>모르는 것은 모른다고 적고, 틀린 것은 고쳤다고 적습니다.</p></div></div>
     </div>
   </div>
 </section>
@@ -317,6 +447,15 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
     <h2 class="rv">잉크와 종이, 그리고 점 하나.</h2>
     <p class="lead rv">앱마다 고유한 색을 쓰기 때문에 나도랩스 자체는 무채색으로 물러나 있습니다. 주황은 점 하나에만 씁니다.</p>
     <div class="ci-grid">
+    <div class="stage" id="stage" role="button" tabindex="0" aria-label="나도랩스 심볼. 누르면 나도! 가 튀어나옵니다">
+      <span class="count" id="count" aria-live="polite"></span>
+      <svg viewBox="0 0 676 350" aria-hidden="true">
+        <path class="glyph" d="M0,18 Q0,0 18,0 L86,0 Q104,0 104,18 L104,246 L292,246 Q310,246 310,264 L310,332 Q310,350 292,350 L18,350 Q0,350 0,332 Z M366,18 Q366,0 384,0 L658,0 Q676,0 676,18 L676,86 Q676,104 658,104 L470,104 L470,246 L658,246 Q676,246 676,264 L676,332 Q676,350 658,350 L384,350 Q366,350 366,332 Z"/>
+        <circle id="dot" cx="258" cy="52" r="52"/>
+      </svg>
+      <span class="hint">눌러 보세요</span>
+    </div>
+
       <div class="tile t-paper rv"><div class="lock"><svg viewBox="0 0 676 350" aria-hidden="true"><use href="#mark"/></svg><img src="assets/wordmark_en_ink.svg" alt="NADO Labs 가로형 로고"></div><small>가로형 · 기본</small></div>
       <div class="tile t-ink rv"><div class="lock"><svg viewBox="0 0 676 350" aria-hidden="true"><use href="#mark"/></svg><img src="assets/wordmark_en_white.svg" alt="NADO Labs 로고, 어두운 배경"></div><small>어두운 배경</small></div>
       <div class="tile t-icon rv"><svg viewBox="0 0 1024 1024" style="width:120px;height:120px" role="img" aria-label="나도랩스 아이콘"><rect width="1024" height="1024" rx="230" fill="#12161C"/><svg x="174" y="337" width="676" height="350" viewBox="0 0 676 350" color="#fff"><use href="#mark"/></svg></svg><small>아이콘</small></div>
@@ -345,113 +484,12 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
   </div>
 </section>
 
-<section id="apps">
-  <div class="wrap">
-    <p class="eyebrow rv">앱</p>
-    <h2 class="rv">내놓은 것과 만들고 있는 것.</h2>
-    <p class="lead rv">출시한 앱도 있고, 아직 준비 중인 앱도 있습니다. 상태는 그때그때 고쳐 적습니다.</p>
-    <div class="apps">
-      <article class="app rv" data-tilt>
-        <div class="art a1"><img src="assets/pharmnow.svg" alt="지금약국 아이콘" width="104" height="104"></div>
-        <div class="body">
-          <span class="st live">출시 · Android</span>
-          <h3>지금약국</h3>
-          <p>밤이나 휴일에 약이 급할 때, 지금 운영시간으로 등록된 약국을 가까운 순서로 보여 줍니다. "영업중"이라고 단정하지 않고, 가기 전에 전화로 확인할 수 있게 전화 버튼을 가장 크게 두었습니다.</p>
-          <ul><li>휴일·심야 약국</li><li>밤·주말 진료 병원</li><li>응급실·상비약 판매처</li><li>로그인 없음</li></ul>
-          <a class="web" href="/apps/pharmnow/">지금약국 자세히 보기 <span aria-hidden="true">→</span></a>
-          <p class="by">by <b>NADO</b> Labs</p>
-        </div>
-      </article>
-      <article class="app rv" data-tilt>
-        <div class="art a4"><img src="assets/harupuzzle.svg" alt="하루퍼즐 아이콘" width="104" height="104"></div>
-        <div class="body">
-          <span class="st live">출시 · Android</span>
-          <h3>하루퍼즐</h3>
-          <p>매일 새 문제가 나오는 논리 퍼즐 모음입니다. 스도쿠, 노노그램, 흑백 퍼즐, 별 퍼즐을 날마다 한 판씩 풀 수 있고, 같은 날에는 모두가 같은 문제를 받습니다. 답이 하나뿐인 문제만 내고, 기록은 기기에만 저장합니다. 웹에서는 설치 없이 바로 할 수 있습니다.</p>
-          <ul><li>스도쿠</li><li>노노그램</li><li>흑백·별 퍼즐</li><li>로그인 없음</li><li>9개 언어</li></ul>
-          <a class="web" href="/apps/harupuzzle/">하루퍼즐 자세히 보기 <span aria-hidden="true">→</span></a>
-          <p class="by">by <b>NADO</b> Labs</p>
-        </div>
-      </article>
-      <article class="app rv" data-tilt>
-        <div class="art a2"><img src="assets/nadobiseo.svg" alt="나도비서 아이콘" width="104" height="104"></div>
-        <div class="body">
-          <span class="st live">출시 · Windows</span>
-          <h3>나도비서</h3>
-          <p>바탕화면 한쪽에 떠 있는 3D 캐릭터 AI 비서입니다. 말을 걸면 대답하고, AI가 일하는 동안에는 지금 무엇을 하고 있는지 표정과 말풍선으로 보여 줍니다. 달력, 메모, 집중 타이머도 곁에 둡니다. AI 도구 Claude에 연결해서 씁니다.</p>
-          <ul><li>3D 캐릭터</li><li>AI 비서</li><li>달력·메모·타이머</li><li>Claude 연결</li></ul>
-          <a class="web" href="https://github.com/nadohyun77/nadolabs-site/releases/download/nadobiseo-v0.1.0/NadoBiseo-Setup-0.1.0.exe">PC 버전 내려받기 (Windows, 258MB) <span aria-hidden="true">↓</span></a>
-          <a class="web" href="/nadobiseo/">나도비서 자세히 보기 <span aria-hidden="true">→</span></a>
-          <p class="by">by <b>NADO</b> Labs</p>
-        </div>
-      </article>
-      <article class="app rv" data-tilt>
-        <div class="art a2"><img src="assets/calc.svg" alt="생활 계산기 모음 아이콘" width="104" height="104"></div>
-        <div class="body">
-          <span class="st live">출시 · 웹</span>
-          <h3>생활 계산기 모음</h3>
-          <p>알바와 직장 생활에 필요한 계산을 한곳에 모았습니다. 고용보험 가입 대상인지, 주휴수당과 실업급여, 퇴직금이 얼마인지, 연봉에서 실제로 받는 돈과 대출 이자가 얼마인지 계산합니다. 계산 근거와 기준일을 함께 적고, 넣은 숫자는 서버로 보내지 않습니다.</p>
-          <ul><li>고용보험·주휴수당</li><li>실업급여·퇴직금</li><li>연봉 실수령액</li><li>대출 이자</li><li>로그인 없음</li></ul>
-          <a class="web" href="/calc/">계산기 모음 바로 가기 <span aria-hidden="true">→</span></a>
-          <p class="by">by <b>NADO</b> Labs</p>
-        </div>
-      </article>
-      <article class="app rv" data-tilt>
-        <div class="art a2"><img src="assets/privacy-check.svg" alt="개인정보·AI 점검 아이콘" width="104" height="104"></div>
-        <div class="body">
-          <span class="st live">출시 · 웹</span>
-          <h3>개인정보·AI 점검</h3>
-          <p>개인정보가 유출됐다는 통지를 받았을 때 무엇부터 해야 하는지 급한 순서대로 알려 주고, 조치한 것을 기록합니다. 회사는 AI를 쓸 때 챙겨야 할 개인정보 요건을 스스로 점검하고, 파기 대장과 접근권한 기록 양식을 만들 수 있습니다. 근거 조문과 기준일을 함께 적고, 입력한 내용은 기기에만 저장합니다.</p>
-          <ul><li>유출 대응 체크</li><li>AI 자가진단</li><li>기록 양식</li><li>로그인 없음</li><li>설치형 웹 앱</li></ul>
-          <a class="web" href="https://check.nadolabs.com/">점검 도구 바로 가기 <span aria-hidden="true">→</span></a>
-          <a class="web" href="https://guide.nadolabs.com/">안내 글 보기 <span aria-hidden="true">→</span></a>
-          <p class="by">by <b>NADO</b> Labs</p>
-        </div>
-      </article>
-      <article class="app rv" data-tilt>
-        <div class="art a1"><img src="assets/geumsae.svg" alt="금새 아이콘" width="104" height="104"></div>
-        <div class="body">
-          <span class="st">사전 신청 · 웹</span>
-          <h3>금새</h3>
-          <p>옵션에 따라 값이 달라지는 업체를 위한 견적 계산기입니다. 업체가 단가표를 한 번 등록하면, 고객이 홈페이지나 카톡 링크에서 사양을 고르는 대로 금액이 바로 나옵니다. 고객이 남긴 견적은 업체가 목록으로 받아 봅니다. 지금은 사전 신청을 받고 있고, 데모로 미리 써 볼 수 있습니다.</p>
-          <ul><li>이동식·모듈러주택</li><li>창호·중문</li><li>데크·조경</li><li>견적서 자동 작성</li><li>사전 신청 시 세팅 대행</li></ul>
-          <a class="web" href="https://geumsae.co.kr/">금새 소개 보기 <span aria-hidden="true">→</span></a>
-          <a class="web" href="https://geumsae.co.kr/demo/">데모 써 보기 <span aria-hidden="true">→</span></a>
-          <p class="by">by <b>NADO</b> Labs</p>
-        </div>
-      </article>
-      <article class="app rv" data-tilt>
-        <div class="art a3" aria-hidden="true"><div class="px" id="px"></div></div>
-        <div class="body">
-          <span class="st">준비 중</span>
-          <h3>게임 <small>제목 미정</small></h3>
-          <p>AI 도구 Claude와 함께 게임을 만들 예정입니다. 무엇을 만들지는 아직 정하지 않았습니다. 정해지면 이 자리에 적겠습니다.</p>
-          <ul><li>게임</li><li>AI와 함께 개발</li><li>기획 전</li></ul>
-          <p class="by">by <b>NADO</b> Labs</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="how">
-  <div class="wrap">
-    <p class="eyebrow rv">만드는 방식</p>
-    <h2 class="rv">작게 만들고, 많이 확인합니다.</h2>
-    <div class="steps">
-      <div class="step rv"><div><h3>필요에서 시작</h3><p>직접 겪은 불편에서 주제를 고릅니다. 이미 잘하는 앱이 있으면 만들지 않습니다.</p></div></div>
-      <div class="step rv"><div><h3>AI와 함께 개발</h3><p>기획, 코드, 디자인 검수까지 AI 도구와 함께 진행합니다. 혼자서도 여러 앱을 꾸준히 돌볼 수 있는 이유입니다.</p></div></div>
-      <div class="step rv"><div><h3>사람처럼 써 보기</h3><p>큰 글씨를 쓰는 어르신, 급한 보호자, 외국인처럼 서로 다른 사용자를 가정해 반복해서 써 보고 고칩니다.</p></div></div>
-      <div class="step rv"><div><h3>출시 뒤에도 정직하게</h3><p>모르는 것은 모른다고 적고, 틀린 것은 고쳤다고 적습니다.</p></div></div>
-    </div>
-  </div>
-</section>
-
 <section id="contact">
   <div class="wrap">
     <p class="eyebrow rv">문의</p>
-    <h2 class="rv">궁금한 점은 메일로 보내 주세요.</h2>
-    <p class="lead rv">앱을 쓰다 막힌 곳, 고장 난 곳, 이런 게 있으면 좋겠다는 제안, 제휴 이야기까지 모두 받습니다. 메일을 읽고 직접 답장합니다.</p>
+    <h2 class="rv">어떤 일이 필요하신가요?</h2>
+    <p class="lead rv">제작 문의는 현재 일하는 방식과 바꾸고 싶은 점을 알려주세요. 앱 사용 문의와 오류 신고도 직접 확인해요.</p>
+    <a class="web" href="/showcase/">업무 시스템 5종 먼저 체험하기 →</a>
     <div class="contact-grid">
       <div class="mailbox rv">
         <small>문의 메일</small>
@@ -517,7 +555,9 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
     <nav aria-label="바닥글 메뉴">
       <a href="mailto:contact@nadolabs.com">contact@nadolabs.com</a>
       <a href="https://blog.naver.com/nadolabs" rel="noopener">블로그</a>
-      <a href="/shorts/">Nado Shorts Automation</a>
+      <a href="/showcase/">업무 체험관</a>
+      <a href="/#ci">CI</a>
+      <a href="/shorts/">쇼츠 자동화 권한 안내</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </nav>
     <p class="biz">상호 <a href="https://nadolabs.com/">나도랩스 (NADO Labs)</a> · 대표 안도현 · 사업자등록번호 381-13-03245</p>

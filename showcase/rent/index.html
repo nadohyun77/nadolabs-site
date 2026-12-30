@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>렌트노트 체험판: 장비 대여 일정과 보증금 정산</title>
+    <meta name="description" content="장비 대여 예약, 재고, 출고와 반납, 보증금 정산을 한 화면에서 다루는 체험판이에요. 모든 내용은 가상이에요." />
+    <meta name="theme-color" content="#20282b" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./gear.js" defer></script>
+    <script src="./seed.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <script src="../demo.js"></script>
+    <header class="top">
+      <a class="skip" href="#app">본문으로 건너뛰기</a>
+      <div class="top-in">
+        <a class="logo" href="#today">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 11V5a2 2 0 0 1 2-2h6M21 3h6a2 2 0 0 1 2 2v6M29 21v6a2 2 0 0 1-2 2h-6M11 29H5a2 2 0 0 1-2-2v-6" /><circle cx="16" cy="16" r="6.5" /><circle cx="16" cy="16" r="2" /></svg>
+          렌트노트
+        </a>
+        <nav class="tabs" aria-label="렌트노트 메뉴">
+          <a href="#today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M7 14h6M11 17h6" /></svg>일정</a>
+          <a href="#book" data-tab="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3" /></svg>예약</a>
+          <a href="#gear" data-tab="gear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v11H3zM9 8V5h6v3M3 13h7M14 13h7M10 11.5h4v3h-4z" /></svg>장비</a>
+          <a href="#money" data-tab="money"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6" /></svg>정산</a>
+        </nav>
+        <button type="button" class="cta" data-do="reserve" data-key="reserve">예약 받기</button>
+      </div>
+    </header>
+    <p id="notice" class="notice" role="alert" hidden></p>
+    <main id="app" tabindex="-1">
+      <noscript><p class="empty">이 체험판은 자바스크립트가 필요해요. 브라우저 설정에서 켜 주세요.</p></noscript>
+    </main>
+    <footer class="foot">화면의 장비, 고객, 금액은 모두 가상이에요. 입력한 내용은 지금 열린 탭에만 남아요.</footer>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="printout" aria-hidden="true"></div>
+  </body>
+</html>

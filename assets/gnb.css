@@ -32,3 +32,15 @@
 .skip:focus{top:12px}
 /* 고정 머리말 높이만큼 비워 두어 앵커·포커스가 머리말 밑에 숨지 않게 한다 */
 html{scroll-padding-top:76px}
+
+.gnb .gnb-in{max-width:1240px}
+.gnb-nav>a[href="/#contact"]{color:var(--bg,#f6f5f1);background:var(--fg,#12161c)}
+.gnb-menu{max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain;max-width:calc(100vw - 24px)}
+.gnb-nav>a,.gnb-apps>button{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-box}
+@media(max-width:640px){
+ .gnb .gnb-in{gap:4px;padding-inline:10px}
+ .gnb-nav{gap:1px}
+ .gnb-nav>a,.gnb-apps>button{padding-inline:6px}
+ .gnb-menu{right:12px}
+}
+@media(max-width:355px){.gnb-nav>a[href="/#about"]{display:none}}

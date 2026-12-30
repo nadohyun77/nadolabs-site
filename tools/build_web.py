@@ -385,6 +385,7 @@ def head(ctx: Ctx, title: str, desc: str, path: str, crumbs: list[tuple[str, str
   <div class="wrap bar">
     <a class="nado" href="https://nadolabs.com/" aria-label="나도랩스 홈">{MARK}</a>
     <a class="app" href="{BASE}/">지금약국</a>
+    <a class="family-demo" href="/showcase/">체험관</a>
     <button class="tbtn" id="theme" type="button" aria-label="밝은 화면과 어두운 화면 바꾸기">{SUN}</button>
   </div>
 </header>
@@ -1139,7 +1140,7 @@ p{margin:0}
 .nado{display:grid;place-items:center;min-width:44px;height:44px;color:var(--fg);margin-left:-8px;border-radius:10px}
 .nado .mark{height:14px;width:auto}
 .app{font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--acc-strong);padding:10px 6px;min-height:44px;display:flex;align-items:center;border-left:1px solid var(--line);padding-left:12px}
-.tbtn{margin-left:auto;border:1px solid var(--line);background:none;color:var(--fg);width:44px;height:44px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.family-demo{margin-left:auto;color:var(--fg);font-weight:700;font-size:14px;padding:12px 8px;text-decoration:none}.family-demo:hover{text-decoration:underline;text-decoration-color:#f5521a}.tbtn{margin-left:4px;border:1px solid var(--line);background:none;color:var(--fg);width:44px;height:44px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
 .tbtn:hover{background:var(--card2)}
 .i-moon{display:none}
 :root[data-theme="dark"] .i-sun{display:none}:root[data-theme="dark"] .i-moon{display:block}

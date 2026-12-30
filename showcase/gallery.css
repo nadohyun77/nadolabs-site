@@ -1,0 +1,48 @@
+:root {
+  --ink:#12161c;
+  --muted:#545c67;
+  --line:#deded9;
+  --paper:#f6f5f1;
+  --dot:#f5521a;
+  color-scheme:light;
+}
+* {box-sizing:border-box}
+body {margin:0;color:var(--ink);background:white;font:16px/1.65 "Noto Sans KR",system-ui,"Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;overflow-wrap:break-word}
+a {color:inherit;text-decoration:none}
+a:focus-visible {outline:3px solid #96370f;outline-offset:3px}
+header {background:#fff;border-bottom:1px solid var(--line)}
+header nav,main,footer {max-width:1080px;margin:auto;padding-inline:20px}
+header nav,.brand,.caption,footer {display:flex;align-items:center;justify-content:space-between;gap:10px}
+header nav {min-height:60px}
+.brand {gap:4px;font-size:18px}
+.brand img {margin-right:5px}
+.contact {display:inline-flex;align-items:center;background:var(--ink);color:white;font-weight:700;border-radius:999px;padding:8px 18px;min-height:44px}
+.contact:hover {background:#363c45}
+.hero {padding:clamp(36px,5.4vw,80px) 0 clamp(28px,3.5vw,50px);max-width:760px}
+h1,h2,p {margin:0}
+h1 {font-size:clamp(2.3rem,5vw,4.25rem);line-height:1.14;letter-spacing:-.065em;margin:10px 0 16px}
+.eyebrow,small {font-weight:700;color:var(--muted);font-size:.875rem}
+.eyebrow::before {content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--dot)}
+.hero>p {max-width:58ch;color:var(--muted);font-size:clamp(1rem,1.5vw,1.16rem)}
+.gallery {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.item,.proposal {border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.item {display:block;background:#fff;transition:border-color .18s,box-shadow .18s}
+.item:hover {border-color:#a5a6a3;box-shadow:0 8px 22px -14px #12161c44}
+.preview {aspect-ratio:1.85;padding:5% 5% 0;overflow:hidden;background:var(--paper);border-bottom:1px solid var(--line)}
+.preview img {display:block;width:100%;height:auto;border-radius:8px 8px 0 0;box-shadow:0 4px 16px #12161c24;transition:transform .2s}
+.item:hover img {transform:translateY(-3px)}
+.caption {padding:16px 22px 4px}
+.caption span {display:grid;place-items:center;width:38px;height:38px;background:var(--paper);border-radius:50%}
+h2 {font-size:clamp(1.4rem,2vw,1.8rem);line-height:1.35;letter-spacing:-.045em}
+.item p {padding:0 22px 22px;color:var(--muted)}
+.proposal {background:var(--paper);padding:clamp(24px,3vw,44px);display:grid;align-content:center;justify-items:start;gap:16px}
+.proposal p,footer p {color:var(--muted)}
+footer {margin-top:52px;border-top:1px solid var(--line);padding-block:24px 36px;font-size:.88rem}
+footer a {font-weight:700}
+@media(max-width:700px) {
+  .gallery {grid-template-columns:1fr;gap:18px}
+  .caption {padding:14px 16px 4px}
+  .item p {padding:0 16px 18px}
+  footer {align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce) {*,*::before {transition:none!important}.item:hover img {transform:none}}

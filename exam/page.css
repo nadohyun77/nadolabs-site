@@ -45,3 +45,12 @@ footer { display: flex; flex-wrap: wrap; gap: 4px 22px; padding-block: 28px; fon
 @media (max-width: 860px) { .forms, .join { grid-template-columns: 1fr; } .forms .sheet { aspect-ratio: 210 / 130; } .two { grid-template-columns: 1fr; } }
 @media (max-width: 480px) { .notes dl div { grid-template-columns: 1fr; } .bar nav { gap: 16px; } .forms .tag { align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+:root{--desk:#f6f5f1;--ink:#12161c;--omr:#aa370e;--omr-soft:#fff1ea}
+.bar>a{display:flex;align-items:center;gap:8px}
+.bar>a:before{content:"";background:url(/assets/favicon.svg) center/contain no-repeat;width:30px;height:30px}
+.bar nav{flex-wrap:wrap;gap:0 14px}
+.btn,.btn.main{border-radius:999px}
+.btn.main{background:#12161c;color:#fff}
+.btn.main:hover{box-shadow:0 0 0 2px #f5521a}
+@media(max-width:540px){.bar{gap:0 10px}.bar nav{width:100%;justify-content:space-between}.bar nav a{min-height:44px}}

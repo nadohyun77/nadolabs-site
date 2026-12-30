@@ -71,3 +71,8 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--sub);fon
 .foot nav a:hover{color:var(--fg)}
 .foot .biz{flex-basis:100%;margin:0}
 .foot .biz a{color:inherit;text-underline-offset:3px}
+
+:root{--max:1240px;--r:18px}
+.hero .btn.pri{background:var(--fg);color:var(--bg);box-shadow:none}
+.hero .btn.pri:hover{box-shadow:0 0 0 2px #f5521a}
+.hero h1{letter-spacing:-.045em}
