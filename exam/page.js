@@ -20,7 +20,7 @@
       const j = await r.json();
       if (!r.ok || !j.ok) throw new Error(j.error);
       $('f').reset(); opened = Date.now();
-      done.textContent = `신청했어요. ${email}로 답장할게요. 며칠 걸릴 수 있어요.`; done.focus();
+      done.textContent = `신청했어요. ${email} 주소로 답장할게요. 며칠 걸릴 수 있어요.`; done.focus();
     } catch {
       err.textContent = '지금은 보내지 못했어요. contact@nadolabs.com으로 메일을 보내 주시면 답장할게요.';
     }
